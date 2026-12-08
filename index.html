@@ -114,6 +114,21 @@
     .cinzel {
       font-family: 'Cinzel', serif;
     }
+    /* Urdu mode: headings become Urdu text. Cinzel has no Urdu glyphs, so
+       without this the browser falls back to system Naskh (the wrong look).
+       Jameel Noori Nastaleeq is Regular-only: weight 400 and a tall
+       line-height so Nastaliq ascenders never clip. Latin-only .cinzel
+       (header name, prices, stats) is untouched. */
+    [dir="rtl"] h1.cinzel,
+    [dir="rtl"] h2.cinzel,
+    [dir="rtl"] h3.cinzel,
+    [dir="rtl"] h4.cinzel {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+      font-weight: 400;
+      line-height: 2.1;
+      letter-spacing: normal;
+      text-transform: none;
+    }
     .gold-gradient-text {
       background: linear-gradient(135deg, #FFF5C0 0%, #E5C158 35%, #D4AF37 65%, #9A721C 100%);
       -webkit-background-clip: text;
@@ -182,7 +197,7 @@
           <img src="PIC.jpeg" onerror="this.onerror=null;this.src='pic.jpeg';" alt="Baber Shaykh" class="w-full h-full object-cover rounded-full bg-[#09152B]" />
         </div>
         <div>
-          <span class="cinzel text-lg sm:text-xl font-extrabold tracking-wider gold-gradient-text block leading-none">BABER SHAYKH</span>
+          <span class="cinzel text-lg sm:text-xl font-extrabold tracking-wider gold-gradient-text block leading-tight">BABER SHAYKH</span>
           <span class="text-[11px] sm:text-xs text-amber-200/80 tracking-widest uppercase block mt-1" data-i18n="navSubtitle">Numerologist & Astrologer</span>
         </div>
       </a>
