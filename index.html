@@ -208,10 +208,11 @@
 
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-50 bg-[#040B16]/90 backdrop-blur-md border-b border-amber-500/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-x-3 xl:flex-nowrap xl:h-20">
+
       <!-- Brand Logo & Name -->
-      <a href="#top" class="flex items-center gap-3 group">
+      <a href="#top" class="order-1 flex items-center gap-3 group h-16 xl:h-20">
         <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shadow-lg shadow-amber-500/20 overflow-hidden shrink-0">
           <img src="PIC.jpeg" onerror="this.onerror=null;this.src='pic.jpeg';" alt="Baber Shaykh" class="w-full h-full object-cover rounded-full bg-[#09152B]" />
         </div>
@@ -222,22 +223,33 @@
       </a>
 
       <!-- Desktop Menu Links -->
-      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-medium text-slate-200">
-        <a href="#calculators" class="hover:text-amber-400 transition" data-i18n="navCalc">Chaldean & Lo Shu</a>
-        <a href="#lucky-checker" class="hover:text-amber-400 transition" data-i18n="navMobile">Lucky Mobile & Vehicle</a>
-        <a href="#packages" class="hover:text-amber-400 transition" data-i18n="navPackages">Packages</a>
-        <a href="#planets" class="hover:text-amber-400 transition" data-i18n="navPlanets">1-9 Destiny Wheel</a>
-        <a href="#burj" class="hover:text-amber-400 transition" data-i18n="navBurj">Burj — 12 Signs</a>
-        <a href="#social" class="hover:text-amber-400 transition" data-i18n="navSocial">Official Links</a>
-        <a href="#about" class="hover:text-amber-400 transition" data-i18n="navAbout">About</a>
-        <a href="#reviews" class="hover:text-amber-400 transition" data-i18n="navReviews">Reviews</a>
-        <a href="#contact" class="hover:text-amber-400 transition" data-i18n="navContact">Contact</a>
-        <a href="#booking" class="hover:text-amber-400 transition" data-i18n="navBook">Book Consultation</a>
-        <a href="#faq" class="hover:text-amber-400 transition" data-i18n="navFaq">FAQ</a>
+      <!-- Laptop (lg): menu apni poori-width row mein centered — sab 11 links, koi dabao nahi. -->
+      <!-- Wide (xl+): ek row mein 7 links + "More" dropdown (baaki 4). -->
+      <nav class="order-3 xl:order-2 hidden lg:flex w-full xl:w-auto xl:flex-1 min-w-0 items-center justify-center gap-3 text-xs font-medium text-slate-200 border-t border-amber-500/20 xl:border-0 pt-2.5 pb-3 xl:py-0">
+        <a href="#calculators" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navCalc">Chaldean & Lo Shu</a>
+        <a href="#lucky-checker" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navMobile">Lucky Mobile & Vehicle</a>
+        <a href="#packages" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navPackages">Packages</a>
+        <a href="#planets" class="hover:text-amber-400 transition whitespace-nowrap xl:hidden" data-i18n="navPlanets">1-9 Destiny Wheel</a>
+        <a href="#burj" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navBurj">Burj — 12 Signs</a>
+        <a href="#social" class="hover:text-amber-400 transition whitespace-nowrap xl:hidden" data-i18n="navSocial">Official Links</a>
+        <a href="#about" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navAbout">About</a>
+        <a href="#reviews" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navReviews">Reviews</a>
+        <a href="#contact" class="hover:text-amber-400 transition whitespace-nowrap" data-i18n="navContact">Contact</a>
+        <a href="#booking" class="hover:text-amber-400 transition whitespace-nowrap xl:hidden" data-i18n="navBook">Book Consultation</a>
+        <a href="#faq" class="hover:text-amber-400 transition whitespace-nowrap xl:hidden" data-i18n="navFaq">FAQ</a>
+        <div class="relative hidden xl:block">
+          <button onclick="toggleMore(event)" class="hover:text-amber-400 transition flex items-center gap-1 whitespace-nowrap">More <span class="text-[9px]">▾</span></button>
+          <div id="moreMenu" class="hidden absolute right-0 top-full mt-2 w-52 rounded-xl border border-amber-500/30 bg-[#09152B] shadow-xl shadow-black/50 py-2 z-50">
+            <a href="#planets" class="block px-4 py-2 hover:bg-amber-500/10 hover:text-amber-400" data-i18n="navPlanets">1-9 Destiny Wheel</a>
+            <a href="#social" class="block px-4 py-2 hover:bg-amber-500/10 hover:text-amber-400" data-i18n="navSocial">Official Links</a>
+            <a href="#booking" class="block px-4 py-2 hover:bg-amber-500/10 hover:text-amber-400" data-i18n="navBook">Book Consultation</a>
+            <a href="#faq" class="block px-4 py-2 hover:bg-amber-500/10 hover:text-amber-400" data-i18n="navFaq">FAQ</a>
+          </div>
+        </div>
       </nav>
 
       <!-- Currency Toggle, Language Toggle & Direct WhatsApp CTA -->
-      <div class="flex items-center gap-2.5">
+      <div class="order-2 xl:order-3 flex items-center gap-2.5 h-16 xl:h-20">
         <button id="curToggleBtn" onclick="toggleCurrency()" title="Switch currency / کرنسی بدلیں" class="px-2 py-2 rounded-full border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-xs sm:text-sm font-bold transition flex items-center gap-1">
           <span id="curPkr" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Rs</span>
           <span id="curUsd" class="px-1.5 py-0.5 rounded-full text-amber-200">$</span>
@@ -252,8 +264,17 @@
         </a>
       </div>
 
+      </div>
     </div>
   </header>
+
+  <!-- Slogan Strip — Baber ka slogan (8 Dec 2026) -->
+  <div class="relative z-10 border-b border-amber-500/25 bg-[#071022]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 text-center">
+      <p class="urdu-font text-amber-300 text-xl sm:text-2xl" lang="ur" dir="rtl">میرا کام رہنمائی کرنا ہے، انسان کا کام کوشش کرنا ہے، تقدیر اللہ بدلتا ہے۔</p>
+      <p class="cinzel text-slate-300/90 text-[11px] sm:text-sm tracking-wide mt-1.5">My work is to guide &nbsp;·&nbsp; Your work is to strive &nbsp;·&nbsp; Destiny is changed by Allah</p>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main id="top" class="relative z-10">
@@ -2002,6 +2023,20 @@
       document.head.appendChild(st);
       if (document.fonts && document.fonts.load) { document.fonts.load('16px "Jameel Noori Nastaleeq"', 'بابر'); }
     }
+
+    // ---- "More" menu (wide screens) ----
+    function toggleMore(e) {
+      if (e) e.stopPropagation();
+      const m = document.getElementById('moreMenu');
+      if (m) m.classList.toggle('hidden');
+    }
+    document.addEventListener('click', function(e) {
+      const m = document.getElementById('moreMenu');
+      if (!m || m.classList.contains('hidden')) return;
+      if (!e.target.closest('button[onclick*="toggleMore"]')) m.classList.add('hidden');
+    });
+    // Slogan strip (page top) ki Urdu line Jameel Noori mein dikhe — font halke se load karein, paint block kiye baghair.
+    window.addEventListener('load', function() { setTimeout(loadJameelFont, 600); });
 
     // ---- Quick Contact form -> WhatsApp ----
     function sendQuickContact() {
