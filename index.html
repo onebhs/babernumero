@@ -190,15 +190,15 @@
     }
     /* Social circles (Dec 2026): compact professional row — gold-ringed
        circles with brand SVG icons; hover fills gold and lifts. */
-    .soc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 14px; }
-    .soc-item { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px; text-decoration: none; }
+    .soc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 22px; }
+    .soc-item { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 118px; text-decoration: none; }
     .soc-circle { width: 60px; height: 60px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.04); border: 1.5px solid rgba(212,175,55,.55); color: #F9E498; transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease; }
     .soc-circle svg { width: 28px; height: 28px; fill: currentColor; }
     .soc-circle svg.stroke-ic { fill: none; stroke: currentColor; stroke-width: 2; }
     .soc-item:hover .soc-circle, .soc-item:focus-visible .soc-circle { background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 60%, #9A721C 100%); border-color: transparent; color: #040B16; transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,.5); }
     .soc-item:hover .soc-label { color: #FCD34D; }
     .soc-label { font-size: 12px; font-weight: 700; color: #fff; text-align: center; line-height: 1.3; }
-    .soc-handle { font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.35; white-space: nowrap; }
+    .soc-handle { font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.35; overflow-wrap: break-word; }
   </style>
 </head>
 <body class="relative min-h-screen selection:bg-amber-500 selection:text-slate-950">
@@ -463,6 +463,7 @@
           <div class="lg:col-span-5 flex flex-col items-center">
             <h4 class="cinzel text-sm font-bold text-amber-300 mb-3 tracking-wider uppercase" data-i18n="gridTitle">Your 3x3 Sacred Lo Shu Grid</h4>
             <div id="loshuGridContainer" class="grid grid-cols-3 gap-3 w-full max-w-xs aspect-square"></div>
+            <p class="text-[11px] text-slate-400 mt-3 max-w-xs text-center" data-i18n="loshuDriverNote">Note: your Driver (Mulank) &amp; Conductor (Bhagyank) numbers are also counted in the grid.</p>
           </div>
 
         </div>
@@ -966,7 +967,7 @@
               <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F1">Best lucky digits &amp; pairs per your chart</span></li>
               <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F2">Best pick from 3–5 numbers you send</span></li>
               <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F3">Career, business &amp; financial stability guidance</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Voice notes or 15-min audio/video call</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featVoice15av">Voice notes or 15-min audio/video call</span></li>
             </ul>
           </div>
 
@@ -1238,6 +1239,7 @@
         calcTag: "LIVE SACRED NUMEROLOGY ENGINE",
         calcHeading: "Chaldean Name & Lo Shu Grid Calculator",
         calcSub: "Enter your Full Name and Date of Birth to reveal your Driver (Mulank), Conductor (Bhagyank), Name Vibration, 3x3 Lo Shu Grid, and Lo Shu Planes.",
+        loshuDriverNote: "Note: your Driver (Mulank) & Conductor (Bhagyank) numbers are also counted in the grid.",
         lblFullName: "Your Full Name (English Letters)",
         lblDob: "Date of Birth",
         btnCalculate: "Reveal Chart",
@@ -1340,6 +1342,7 @@
         "delCall30": "30-Min Audio/Video Call",
         "featReply24": "Reply within 24 hours",
         "featVoice15": "Voice notes or 15-min call",
+        "featVoice15av": "Voice notes or 15-min audio/video call",
         "featCall30": "30-min audio/video call",
         "featWaNotes": "WhatsApp voice notes",
         "marTag": "SHADI KI MUTABIQAT — MARRIAGE COMPATIBILITY",
@@ -1450,6 +1453,7 @@
         calcTag: "لائیو کالڈین اور لوشو گرڈ کیلکولیٹر",
         calcHeading: "اپنا نام اور لوشو گرڈ چارٹ چیک کریں",
         calcSub: "اپنا پورا نام اور تاریخِ پیدائش درج کر کے اپنا ڈرائیور نمبر (مولانک)، کنڈکٹر نمبر (بھاگیانک)، نام کا عدد اور لوشو گرڈ معلوم کریں۔",
+        loshuDriverNote: "نوٹ: آپ کا ڈرائیور (مولانک) اور کنڈکٹر (بھاگیانک) نمبر بھی گرڈ میں شامل ہے۔",
         lblFullName: "آپ کا پورا نام (انگریزی حروف میں)",
         lblDob: "تاریخِ پیدائش",
         btnCalculate: "چارٹ نکالیں",
@@ -1463,7 +1467,7 @@
         gridTitle: "آپ کا 3x3 لوشو گرڈ",
         mobTag: "تاریخِ پیدائش سے مطابقت اور اینٹی نمبر الرٹ",
         mobHeading: "لکی موبائل اور گاڑی نمبر کیلکولیٹر",
-        mobSub: "چیک کریں کہ آپ کا موبائل سم نمبر یا گاڑی کا نمبر آپ کی تاریخِ پیدائش کے لیے لکی (موافق) ہے یا بھاری (Anti-Number)۔",
+        mobSub: "چیک کریں کہ آپ کا موبائل سم نمبر یا گاڑی کا نمبر آپ کی تاریخِ پیدائش کے لیے لکی (موافق) ہے یا بھاری (اینٹی نمبر)۔",
         lblMobInput: "موبائل نمبر درج کریں",
         lblVehInput: "گاڑی یا بائیک نمبر (مثلاً ABC-123)",
         lblMobDob: "آپ کی تاریخِ پیدائش",
@@ -1552,6 +1556,7 @@
         "delCall30": "30 منٹ آڈیو/ویڈیو کال",
         "featReply24": "24 گھنٹوں میں جواب",
         "featVoice15": "وائس نوٹس یا 15 منٹ کال",
+        "featVoice15av": "وائس نوٹس یا 15 منٹ کی آڈیو/ویڈیو کال",
         "featCall30": "30 منٹ آڈیو/ویڈیو کال",
         "featWaNotes": "واٹس ایپ وائس نوٹس",
         "marTag": "شادی کی مطابقت — میرج کمپیٹیبلٹی",
@@ -1805,7 +1810,7 @@
       const isVehFriendly = !isVehAnti && (planetInfo[driver].friendly.includes(vehSingle) || planetInfo[conductor].friendly.includes(vehSingle));
 
       const resContainer = document.getElementById('mobVehResults');
-      resContainer.innerHTML = `
+      const mobCard = mobRaw ? `
         <!-- Mobile Result Card -->
         <div class="p-6 rounded-2xl bg-[#040B16]/90 border border-amber-500/40 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1834,7 +1839,8 @@
             ${currentLang === 'ur' ? 'لکی موبائل نمبر کے انتخاب کے لیے واٹس ایپ کریں' : 'Consult on WhatsApp for Lucky Mobile Number'}
           </a>
         </div>
-
+      ` : `<div class="p-6 rounded-2xl bg-[#040B16]/90 border border-amber-500/40 flex items-center justify-center"><p class="text-slate-400 text-sm text-center">${currentLang === 'ur' ? 'موبائل نمبر درج نہیں کیا — اوپر موبائل نمبر لکھیں اور Check دبائیں۔' : 'No mobile number entered — enter your mobile number above and press Check.'}</p></div>`;
+      const vehCard = vehRaw ? `
         <!-- Vehicle Result Card -->
         <div class="p-6 rounded-2xl bg-[#040B16]/90 border border-amber-500/40 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1859,7 +1865,8 @@
               : `Based on your Driver (${driver}) & Conductor (${conductor}), your most auspicious vehicle totals are:${planetInfo[driver].friendly.join(', ')}.`}
           </p>
         </div>
-      `;
+      ` : `<div class="p-6 rounded-2xl bg-[#040B16]/90 border border-amber-500/40 flex items-center justify-center"><p class="text-slate-400 text-sm text-center">${currentLang === 'ur' ? 'گاڑی کا نمبر درج نہیں کیا — اوپر پلیٹ نمبر لکھیں اور Check دبائیں۔' : 'No vehicle plate entered — enter your plate number above and press Check.'}</p></div>`;
+      resContainer.innerHTML = mobCard + vehCard;
     }
 
     let selectedPlanet = 1;
@@ -1942,12 +1949,7 @@
       `).join('');
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'ur' : 'en';
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
-      document.getElementById('langToggleText').textContent = currentLang === 'en' ? 'اردو میں دیکھیں' : 'English View';
-
+    function applyI18n() {
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18n[currentLang][key]) {
@@ -1964,6 +1966,15 @@
       document.querySelectorAll('optgroup[data-en]').forEach(o => {
         o.label = currentLang === 'ur' ? o.dataset.ur : o.dataset.en;
       });
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ur' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleText').textContent = currentLang === 'en' ? 'اردو میں دیکھیں' : 'English View';
+
+      applyI18n();
       if (currentLang === 'ur') loadJameelFont();
       setCurrency(currentCurrency);
 
@@ -1999,6 +2010,7 @@
         pk.className = 'px-1.5 py-0.5 rounded-full ' + (currentCurrency === 'PKR' ? 'bg-amber-400 text-slate-950' : 'text-amber-200');
         us.className = 'px-1.5 py-0.5 rounded-full ' + (currentCurrency === 'USD' ? 'bg-amber-400 text-slate-950' : 'text-amber-200');
       }
+      applyI18n();
     }
     function toggleCurrency() { setCurrency(currentCurrency === 'PKR' ? 'USD' : 'PKR'); }
 
@@ -2210,6 +2222,7 @@
       renderBurj();
       initCosmos();
       initFaqBot();
+      applyI18n();
       setCurrency('PKR');
       initReveal();
     });
