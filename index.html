@@ -357,11 +357,11 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
           <div class="md:col-span-5">
             <label class="block text-xs sm:text-sm font-semibold text-amber-200 mb-2" data-i18n="lblFullName">Your Full Name (English Letters)</label>
-            <input id="inpName" type="text" placeholder="e.g. Baber Shaykh" value="Baber Shaykh" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+            <input id="inpName" type="text" placeholder="e.g. Ahmed Khan" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div class="md:col-span-4">
             <label class="block text-xs sm:text-sm font-semibold text-amber-200 mb-2" data-i18n="lblDob">Date of Birth</label>
-            <input id="inpDob" type="date" value="1975-06-01" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+            <input id="inpDob" type="date" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div class="md:col-span-3">
             <button onclick="calculateLoShuAndName()" class="w-full gold-btn py-3.5 px-6 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
@@ -379,18 +379,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="p-5 rounded-2xl bg-[#040B16]/80 border border-amber-500/30 text-center">
                 <span class="text-xs text-amber-300/80 uppercase tracking-wider block" data-i18n="resDriver">Driver (Mulank)</span>
-                <div id="outDriver" class="cinzel text-4xl font-black gold-gradient-text my-1">1</div>
-                <span id="outDriverPlanet" class="text-xs text-slate-300 block">Sun</span>
+                <div id="outDriver" class="cinzel text-4xl font-black gold-gradient-text my-1">—</div>
+                <span id="outDriverPlanet" class="text-xs text-slate-300 block">—</span>
               </div>
               <div class="p-5 rounded-2xl bg-[#040B16]/80 border border-amber-500/30 text-center">
                 <span class="text-xs text-amber-300/80 uppercase tracking-wider block" data-i18n="resConductor">Conductor (Bhagyank)</span>
-                <div id="outConductor" class="cinzel text-4xl font-black gold-gradient-text my-1">2</div>
-                <span id="outConductorPlanet" class="text-xs text-slate-300 block">Moon</span>
+                <div id="outConductor" class="cinzel text-4xl font-black gold-gradient-text my-1">—</div>
+                <span id="outConductorPlanet" class="text-xs text-slate-300 block">—</span>
               </div>
               <div class="p-5 rounded-2xl bg-[#040B16]/80 border border-amber-500/30 text-center">
                 <span class="text-xs text-amber-300/80 uppercase tracking-wider block" data-i18n="resNameNum">Chaldean Name #</span>
-                <div id="outNameNum" class="cinzel text-4xl font-black gold-gradient-text my-1">33 / 6</div>
-                <span id="outNamePlanet" class="text-xs text-slate-300 block">Venus</span>
+                <div id="outNameNum" class="cinzel text-4xl font-black gold-gradient-text my-1">—</div>
+                <span id="outNamePlanet" class="text-xs text-slate-300 block">—</span>
               </div>
             </div>
 
@@ -435,15 +435,15 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
           <div class="md:col-span-4">
             <label class="block text-xs sm:text-sm font-semibold text-amber-200 mb-2" data-i18n="lblMobInput">Mobile Number (Digits Only)</label>
-            <input id="inpMobile" type="text" placeholder="e.g. 03305412777" value="03305412777" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+            <input id="inpMobile" type="text" placeholder="e.g. 03XX-XXXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div class="md:col-span-3">
             <label class="block text-xs sm:text-sm font-semibold text-amber-200 mb-2" data-i18n="lblVehInput">Vehicle Plate (e.g. ABC-786)</label>
-            <input id="inpVehicle" type="text" placeholder="e.g. KHI-786" value="KHI-786" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+            <input id="inpVehicle" type="text" placeholder="e.g. ABC-123" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div class="md:col-span-3">
             <label class="block text-xs sm:text-sm font-semibold text-amber-200 mb-2" data-i18n="lblMobDob">Your Date of Birth</label>
-            <input id="inpMobDob" type="date" value="1975-06-01" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+            <input id="inpMobDob" type="date" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div class="md:col-span-2">
             <button onclick="checkMobileAndVehicle()" class="w-full gold-btn py-3.5 px-4 rounded-xl text-sm sm:text-base flex items-center justify-center gap-1.5">
@@ -1632,12 +1632,25 @@
     }
 
     function calculateLoShuAndName() {
-      const rawName = (document.getElementById('inpName').value || 'Baber Shaykh').toUpperCase();
-      const rawDob = document.getElementById('inpDob').value || '1975-06-01';
+      const rawName = (document.getElementById('inpName').value || '').toUpperCase();
+      const rawDob = document.getElementById('inpDob').value || '';
+      if (!rawName.trim() || !rawDob) {
+        document.getElementById('outDriver').textContent = '—';
+        document.getElementById('outDriverPlanet').textContent = '—';
+        document.getElementById('outConductor').textContent = '—';
+        document.getElementById('outConductorPlanet').textContent = '—';
+        document.getElementById('outNameNum').textContent = '—';
+        document.getElementById('outNamePlanet').textContent = '—';
+        document.getElementById('loshuGridContainer').innerHTML = '';
+        document.getElementById('outPlanes').innerHTML = '';
+        document.getElementById('outMissing').textContent = '—';
+        document.getElementById('waChartBtn').href = 'https://wa.me/923305412777';
+        return;
+      }
       const parts = rawDob.split('-');
-      const year = parts[0] || '1975';
-      const month = parts[1] || '06';
-      const day = parts[2] || '01';
+      const year = parts[0] || '';
+      const month = parts[1] || '';
+      const day = parts[2] || '';
 
       const driver = reduceToSingle(parseInt(day, 10));
       const allDobDigits = (day + month + year).replace(/0/g, '').split('').map(Number);
@@ -1710,7 +1723,11 @@
     function checkMobileAndVehicle() {
       const mobRaw = (document.getElementById('inpMobile').value || '').replace(/\D/g, '');
       const vehRaw = (document.getElementById('inpVehicle').value || '').toUpperCase();
-      const dobRaw = document.getElementById('inpMobDob').value || '1975-06-01';
+      const dobRaw = document.getElementById('inpMobDob').value || '';
+      if (!dobRaw || (!mobRaw && !vehRaw)) {
+        document.getElementById('mobVehResults').innerHTML = `<p class="text-slate-400 text-sm text-center py-6">${currentLang === 'ur' ? 'اپنا موبائل نمبر، گاڑی کا نمبر اور تاریخِ پیدائش درج کریں — پھر Check dabayein۔' : 'Enter your mobile number, vehicle number and date of birth — then press Check.'}</p>`;
+        return;
+      }
       const parts = dobRaw.split('-');
       const driver = reduceToSingle(parseInt(parts[2] || '01', 10));
       const conductor = reduceToSingle((parts[0] + parts[1] + parts[2]).split('').reduce((a, b) => a + parseInt(b, 10), 0));
