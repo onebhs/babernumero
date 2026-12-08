@@ -247,6 +247,7 @@
 
       <!-- Currency Toggle, Language Toggle & Direct WhatsApp CTA -->
       <div class="order-2 flex items-center gap-2.5 h-16 xl:h-20">
+        <button id="menuToggleBtn" onclick="toggleMobileMenu()" title="Menu" class="lg:hidden px-3 py-2 rounded-full border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-base font-bold transition"><span class="menu-ic">☰</span></button>
         <button id="curToggleBtn" onclick="toggleCurrency()" title="Switch currency / کرنسی بدلیں" class="px-2 py-2 rounded-full border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-xs sm:text-sm font-bold transition flex items-center gap-1">
           <span id="curPkr" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Rs</span>
           <span id="curUsd" class="px-1.5 py-0.5 rounded-full text-amber-200">$</span>
@@ -261,6 +262,22 @@
         </a>
       </div>
 
+      <!-- Mobile Menu — hamburger se khulta hai (sirf mobile/tablet, lg se neeche) -->
+      <div id="mobileMenu" class="lg:hidden hidden w-full order-3 border-t border-amber-500/20 py-2">
+        <nav class="flex flex-col items-center gap-0.5 text-sm font-medium text-slate-200">
+          <a href="#calculators" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navCalc">Chaldean & Lo Shu</a>
+          <a href="#lucky-checker" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navMobile">Lucky Mobile & Vehicle</a>
+          <a href="#packages" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navPackages">Packages</a>
+          <a href="#planets" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navPlanets">1-9 Destiny Wheel</a>
+          <a href="#burj" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navBurj">Burj — 12 Signs</a>
+          <a href="#social" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navSocial">Official Links</a>
+          <a href="#about" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navAbout">About</a>
+          <a href="#reviews" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navReviews">Reviews</a>
+          <a href="#contact" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navContact">Contact</a>
+          <a href="#booking" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navBook">Book Consultation</a>
+          <a href="#faq" onclick="closeMobileMenu()" class="py-2 px-4 hover:text-amber-400 transition" data-i18n="navFaq">FAQ</a>
+        </nav>
+      </div>
       </div>
     </div>
   </header>
@@ -2051,6 +2068,22 @@
       window.open('https://wa.me/923305412777?text=' + encodeURIComponent(text), '_blank');
       note.textContent = currentLang === 'ur' ? 'واٹس ایپ کھل گیا ہے — پیغام تیار ہے، بس بھیجیں دبائیں۔' : 'WhatsApp opened — your message is ready, just press Send.';
       note.classList.remove('hidden');
+    }
+
+    // ---- Mobile hamburger menu (sirf lg se neeche dikhta hai) ----
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      const ic = document.querySelector('#menuToggleBtn .menu-ic');
+      const isOpen = m.classList.toggle('hidden') === false;
+      if (ic) ic.textContent = isOpen ? '✕' : '☰';
+    }
+    function closeMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      const ic = document.querySelector('#menuToggleBtn .menu-ic');
+      if (!m.classList.contains('hidden')) {
+        m.classList.add('hidden');
+        if (ic) ic.textContent = '☰';
+      }
     }
 
     // ---- FAQ fee answer follows the currency toggle ----
