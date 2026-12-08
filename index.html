@@ -3,8 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Baber Shaykh — Numerologist & Astrologer. Chaldean numerology, Lo Shu Grid, lucky numbers and private WhatsApp consultations." />
-  <title>Baber Shaykh | Astrologer & Numerologist (@BaberNumerologist)</title>
+  <meta name="description" content="Baber Shaykh — Professional Numerologist in Karachi, Pakistan. Chaldean Numerology, Lo Shu Grid, lucky mobile numbers & 1-on-1 WhatsApp consultations. Packages from Rs 3,000. 100% private & confidential." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#040B16" />
+  <link rel="canonical" href="https://onebhs.github.io/babernumero/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Baber Shaykh Numerologist | Numerology & Astrology Consultation Pakistan" />
+  <meta property="og:description" content="Professional Numerologist in Karachi, Pakistan. Chaldean Numerology, Lo Shu Grid, lucky mobile numbers & 1-on-1 WhatsApp consultations. Packages from Rs 3,000." />
+  <meta property="og:url" content="https://onebhs.github.io/babernumero/" />
+  <meta property="og:image" content="https://onebhs.github.io/babernumero/PIC.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Baber Shaykh Numerologist | Numerology & Astrology Consultation Pakistan" />
+  <meta name="twitter:description" content="Professional Numerologist in Karachi, Pakistan. Chaldean Numerology, Lo Shu Grid & 1-on-1 WhatsApp consultations." />
+  <meta name="twitter:image" content="https://onebhs.github.io/babernumero/PIC.jpeg" />
+  <!-- Google Search Console verification: replace REPLACE_WITH_YOUR_CODE with the code from Google Search Console (needs Baber's Google sign-in). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Baber Shaykh Numerologist",
+    "alternateName": "Baber Shaykh",
+    "description": "Professional Numerologist in Karachi, Pakistan. Chaldean Numerology, Lo Shu Grid, lucky mobile numbers and 1-on-1 WhatsApp consultations.",
+    "url": "https://onebhs.github.io/babernumero/",
+    "telephone": "+92-330-5412777",
+    "priceRange": "PKR 3000 - 10000",
+    "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
+    "sameAs": [
+      "https://www.facebook.com/babershaykhnumerology/",
+      "https://www.facebook.com/BSNUMERO/",
+      "https://www.facebook.com/babarshaykh",
+      "https://www.instagram.com/babernumerologist/",
+      "https://www.tiktok.com/@bsnumbero",
+      "https://www.youtube.com/@BaberNumerologist",
+      "https://www.threads.com/@babernumerologist",
+      "https://whatsapp.com/channel/0029VatH2ph4IBhDlSVRMX1P"
+    ]
+  }
+  </script>
+  <title>Baber Shaykh Numerologist | Numerology & Astrology Consultation Pakistan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,8 +61,55 @@
       overflow-x: hidden;
     }
     [dir="rtl"] body, [dir="rtl"] .urdu-font {
-      font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', serif;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', serif;
       line-height: 2.1;
+    }
+    .urdu-font {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', serif;
+      line-height: 2.1;
+    }
+    /* Jameel Noori Nastaleeq is lazy-loaded by JS (only when Urdu is needed)
+       from JameelNooriNastaleeq-subset.woff2 in the same folder. Noto Nastaliq
+       Urdu (Google Fonts) is the fast fallback until it arrives. */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+    }
+    .wa-float-icon { font-size: 28px; line-height: 1; }
+    .wa-float-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid rgba(37, 211, 102, 0.7);
+      animation: waPulse 2s ease-out infinite;
+    }
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .spin-slow, .spin-reverse, .wa-float-ring { animation: none !important; }
     }
     .cinzel {
       font-family: 'Cinzel', serif;
@@ -99,23 +183,30 @@
         </div>
         <div>
           <span class="cinzel text-lg sm:text-xl font-extrabold tracking-wider gold-gradient-text block leading-none">BABER SHAYKH</span>
-          <span class="text-[11px] sm:text-xs text-amber-200/80 tracking-widest uppercase block mt-1" data-i18n="navSubtitle">Astrologer & Numerologist</span>
+          <span class="text-[11px] sm:text-xs text-amber-200/80 tracking-widest uppercase block mt-1" data-i18n="navSubtitle">Numerologist & Astrologer</span>
         </div>
       </a>
 
       <!-- Desktop Menu Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-medium text-slate-200">
         <a href="#calculators" class="hover:text-amber-400 transition" data-i18n="navCalc">Chaldean & Lo Shu</a>
         <a href="#lucky-checker" class="hover:text-amber-400 transition" data-i18n="navMobile">Lucky Mobile & Vehicle</a>
         <a href="#packages" class="hover:text-amber-400 transition" data-i18n="navPackages">Packages</a>
         <a href="#planets" class="hover:text-amber-400 transition" data-i18n="navPlanets">1-9 Destiny Wheel</a>
         <a href="#social" class="hover:text-amber-400 transition" data-i18n="navSocial">Official Links</a>
-        <a href="#booking" class="hover:text-amber-400 transition">Book Consultation</a>
-        <a href="#faq" class="hover:text-amber-400 transition">FAQ</a>
+        <a href="#about" class="hover:text-amber-400 transition" data-i18n="navAbout">About</a>
+        <a href="#reviews" class="hover:text-amber-400 transition" data-i18n="navReviews">Reviews</a>
+        <a href="#contact" class="hover:text-amber-400 transition" data-i18n="navContact">Contact</a>
+        <a href="#booking" class="hover:text-amber-400 transition" data-i18n="navBook">Book Consultation</a>
+        <a href="#faq" class="hover:text-amber-400 transition" data-i18n="navFaq">FAQ</a>
       </nav>
 
-      <!-- Language Toggle & Direct WhatsApp CTA -->
+      <!-- Currency Toggle, Language Toggle & Direct WhatsApp CTA -->
       <div class="flex items-center gap-2.5">
+        <button id="curToggleBtn" onclick="toggleCurrency()" title="Switch currency / کرنسی بدلیں" class="px-2 py-2 rounded-full border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-xs sm:text-sm font-bold transition flex items-center gap-1">
+          <span id="curPkr" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Rs</span>
+          <span id="curUsd" class="px-1.5 py-0.5 rounded-full text-amber-200">$</span>
+        </button>
         <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-full border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
           <span>🌐</span>
           <span id="langToggleText">اردو میں دیکھیں</span>
@@ -230,6 +321,29 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SECTION 0: ABOUT BABER -->
+    <section id="about" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="aboutTag">ABOUT BABER</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="aboutHeading">About Baber Shaykh</h2>
+      </div>
+      <div class="royal-card rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-8">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full shrink-0 flex items-center justify-center bg-gradient-to-b from-[#FFF3B0] via-[#D4AF37] to-[#8A6214] shadow-[0_0_40px_rgba(212,175,55,0.4)]">
+          <div class="w-[calc(100%-10px)] h-[calc(100%-10px)] rounded-full bg-[#061022] flex items-center justify-center">
+            <span class="cinzel text-5xl sm:text-6xl font-black gold-gradient-text">BS</span>
+          </div>
+        </div>
+        <div class="text-center sm:text-start">
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed" data-i18n="aboutText">I&apos;m Baber Shaykh — a Professional Numerologist based in Karachi, Pakistan. I work with authentic Chaldean Numerology and the Lo Shu Grid to guide you on your name, date of birth, mobile number, career, marriage and business — through private 1-on-1 WhatsApp consultations. Everything you share stays 100% private &amp; confidential.</p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-5">
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs font-bold" data-i18n="aboutP1">Chaldean Numerology</span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs font-bold" data-i18n="aboutP2">Lo Shu Grid</span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs font-bold" data-i18n="aboutP3">1-on-1 WhatsApp Consultations</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -352,6 +466,7 @@
         <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="pkgHeading">4 Premium Consultation Packages</h2>
         <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="pkgSub">Prices are listed below in PKR. Select the package that matches your needs and book directly on WhatsApp (03305412777).</p>
         <p class="text-amber-200/80 text-xs sm:text-sm mt-3" data-i18n="pkgNote">Prices in PKR • Delivery within 24–48 hours after payment confirmation • 100% private &amp; confidential</p>
+        <p id="fxNote" class="text-amber-200/70 text-xs sm:text-sm mt-2">Prices in PKR • 1 USD ≈ Rs 276.17 (rate checked 8 Dec 2026)</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -372,8 +487,8 @@
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 3,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 1 Question</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="3000">Rs 3,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="1 Question" data-suffix-ur="1 سوال">PKR • 1 Question</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
@@ -392,7 +507,7 @@
 
         <!-- 2. GOLD PACKAGE (STANDARD) -->
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-amber-400 relative">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg">★ MOST POPULAR</div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg" data-i18n="mostPop">★ MOST POPULAR</div>
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="pkg2Badge">GOLD PACKAGE (STANDARD)</span>
@@ -407,8 +522,8 @@
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 5,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 2 Questions + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="5000">Rs 5,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="2 Questions + Call" data-suffix-ur="2 سوالات + کال">PKR • 2 Questions + Call</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
@@ -441,8 +556,8 @@
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 8,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Full Report + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="8000">Rs 8,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Full Report + Call" data-suffix-ur="مکمل رپورٹ + کال">PKR • Full Report + Call</span>
             </div>
 
             <ul class="space-y-2 text-xs sm:text-sm text-slate-200 mb-6">
@@ -481,8 +596,8 @@
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 10,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Full Report + 1-Hour Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="10000">Rs 10,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Full Report + 1-Hour Call" data-suffix-ur="مکمل رپورٹ + 1 گھنٹہ کال">PKR • Full Report + 1-Hour Call</span>
             </div>
 
             <ul class="space-y-2 text-xs sm:text-sm text-slate-200 mb-6">
@@ -503,20 +618,20 @@
 
       <!-- More specialised packages -->
       <div class="flex flex-wrap items-center justify-center gap-3 mt-10">
-        <span class="text-slate-300 text-sm font-semibold">More specialised packages:</span>
-        <a href="#marriage-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition">💍 Marriage Packages</a>
-        <a href="#name-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition">✍️ Name Packages</a>
-        <a href="#mobile-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition">📱 Mobile Packages</a>
+        <span class="text-slate-300 text-sm font-semibold" data-i18n="morePkg">More specialised packages:</span>
+        <a href="#marriage-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition" data-i18n="moreMar">💍 Marriage Packages</a>
+        <a href="#name-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition" data-i18n="moreName">✍️ Name Packages</a>
+        <a href="#mobile-packages" class="px-5 py-2.5 rounded-full border border-amber-400/60 bg-[#09152B]/90 hover:bg-amber-500/15 text-amber-200 font-bold text-sm transition" data-i18n="moreMob">📱 Mobile Packages</a>
       </div>
     </section>
 
     <!-- SECTION 3A: MARRIAGE COMPATIBILITY PACKAGES -->
     <section id="marriage-packages" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2">SHADI KI MUTABIQAT — MARRIAGE COMPATIBILITY</span>
-        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text">Marriage Compatibility Packages</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">Choose the right match-making package for your rishta — every report is 100% private &amp; confidential.</p>
-        <p class="text-amber-200/80 text-xs sm:text-sm mt-3">Prices in PKR • Reply within 24 hours (Basic) • Book directly on WhatsApp (03305412777)</p>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="marTag">SHADI KI MUTABIQAT — MARRIAGE COMPATIBILITY</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="marHeading">Marriage Compatibility Packages</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="marSub">Choose the right match-making package for your rishta — every report is 100% private &amp; confidential.</p>
+        <p class="text-amber-200/80 text-xs sm:text-sm mt-3" data-i18n="marNote">Prices in PKR • Reply within 24 hours (Basic) • Book directly on WhatsApp (03305412777)</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -525,66 +640,66 @@
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-slate-300">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider">BASIC MATCH MAKING</span>
+              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider" data-i18n="mar1Badge">BASIC MATCH MAKING</span>
               <span class="text-xl">💍</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold text-white mb-2">Basic Match Making</h3>
-            <p class="text-xs text-slate-300 mb-4">Numerology comparison for one rishta (two people).</p>
+            <h3 class="cinzel text-xl font-extrabold text-white mb-2" data-i18n="mar1Title">Basic Match Making</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="mar1Desc">Numerology comparison for one rishta (two people).</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>🎙️</span>
-              <span>Delivery: WhatsApp Voice Notes</span>
+              <span data-i18n="delVoiceNotes">Delivery: WhatsApp Voice Notes</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 3,500</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 1 Rishta</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="3500">Rs 3,500</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="1 Rishta" data-suffix-ur="1 رشتہ">PKR • 1 Rishta</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Numerology comparison of 1 rishta (2 persons)</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Temperament &amp; mental compatibility summary</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Reply within 24 hours</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>100% private &amp; confidential</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar1F1">Numerology comparison of 1 rishta (2 persons)</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar1F2">Temperament &amp; mental compatibility summary</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featReply24">Reply within 24 hours</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar1F4">100% private &amp; confidential</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20BASIC%20MATCH%20MAKING%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
         <!-- 2. COMPLETE MATCH MAKING -->
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-amber-400 relative">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg">★ MOST POPULAR</div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg" data-i18n="mostPop">★ MOST POPULAR</div>
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">COMPLETE MATCH MAKING</span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="mar2Badge">COMPLETE MATCH MAKING</span>
               <span class="text-xl">💍</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2">Complete Match Making</h3>
-            <p class="text-xs text-slate-300 mb-4">Full numerology + zaicha comparison for one couple.</p>
+            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2" data-i18n="mar2Title">Complete Match Making</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="mar2Desc">Full numerology + zaicha comparison for one couple.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>📞</span>
-              <span>Voice Notes or 20-Min Audio/Video Call</span>
+              <span data-i18n="delVoice20">Voice Notes or 20-Min Audio/Video Call</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 5,500</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 1 Couple + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="5500">Rs 5,500</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="1 Couple + Call" data-suffix-ur="1 جوڑا + کال">PKR • 1 Couple + Call</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Complete numerology + astrology (zaicha) comparison</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Marital, family &amp; financial stability review</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Easy remedies (remedies)</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Voice notes or 20-min audio/video call</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar2F1">Complete numerology + astrology (zaicha) comparison</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar2F2">Marital, family &amp; financial stability review</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar2F3">Easy remedies (remedies)</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar2F4">Voice notes or 20-min audio/video call</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20COMPLETE%20MATCH%20MAKING%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
@@ -592,32 +707,32 @@
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-cyan-400 relative">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-wider">FAMILY / MULTI-RISHTA</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-wider" data-i18n="mar3Badge">FAMILY / MULTI-RISHTA</span>
               <span class="text-xl">👨‍👩‍👧‍👦</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold text-white mb-2">Family / Multi-Rishta Package</h3>
-            <p class="text-xs text-slate-300 mb-4">Compare up to three rishtas side by side.</p>
+            <h3 class="cinzel text-xl font-extrabold text-white mb-2" data-i18n="mar3Title">Family / Multi-Rishta Package</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="mar3Desc">Compare up to three rishtas side by side.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>🎥</span>
-              <span>30-Min Audio/Video Call</span>
+              <span data-i18n="delCall30">30-Min Audio/Video Call</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 8,500</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Up to 3 Rishtas</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="8500">Rs 8,500</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Up to 3 Rishtas" data-suffix-ur="3 رشتوں تک">PKR • Up to 3 Rishtas</span>
             </div>
 
             <ul class="space-y-2 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Full comparative review of up to 3 rishtas</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Short PDF summary + best time for marriage</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>30-min audio/video call</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Each extra rishta: Rs 2,000</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar3F1">Full comparative review of up to 3 rishtas</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar3F2">Short PDF summary + best time for marriage</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featCall30">30-min audio/video call</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mar3F4">Each extra rishta: Rs 2,000</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20FAMILY%20MULTI-RISHTA%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
@@ -627,10 +742,10 @@
     <!-- SECTION 3B: NAME CORRECTION & NAMING PACKAGES -->
     <section id="name-packages" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2">NAAM KI DRUSTI — NAME CORRECTION &amp; NAMING</span>
-        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text">Name Correction &amp; Naming Packages</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">The right name, the right spelling — chosen from your date of birth and chart.</p>
-        <p class="text-amber-200/80 text-xs sm:text-sm mt-3">Prices in PKR • 100% private &amp; confidential • Book directly on WhatsApp (03305412777)</p>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="nameTag">NAAM KI DRUSTI — NAME CORRECTION &amp; NAMING</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="nameHeading">Name Correction &amp; Naming Packages</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="nameSub">The right name, the right spelling — chosen from your date of birth and chart.</p>
+        <p class="text-amber-200/80 text-xs sm:text-sm mt-3" data-i18n="nameNote">Prices in PKR • 100% private &amp; confidential • Book directly on WhatsApp (03305412777)</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -639,66 +754,66 @@
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-slate-300">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider">NAME CORRECTION</span>
+              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider" data-i18n="nm1Badge">NAME CORRECTION</span>
               <span class="text-xl">✍️</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold text-white mb-2">Personal Name Correction</h3>
-            <p class="text-xs text-slate-300 mb-4">Fix your name's vibration — without changing the name.</p>
+            <h3 class="cinzel text-xl font-extrabold text-white mb-2" data-i18n="nm1Title">Personal Name Correction</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="nm1Desc">Fix your name's vibration — without changing the name.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>🎙️</span>
-              <span>Delivery: WhatsApp Voice Notes</span>
+              <span data-i18n="delVoiceNotes">Delivery: WhatsApp Voice Notes</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 3,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Spelling Only</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="3000">Rs 3,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Spelling Only" data-suffix-ur="صرف ہجے">PKR • Spelling Only</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Name + date of birth vibration check</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Spelling correction only — name stays the same</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>How to use the new spelling</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>WhatsApp voice notes</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm1F1">Name + date of birth vibration check</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm1F2">Spelling correction only — name stays the same</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm1F3">How to use the new spelling</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featWaNotes">WhatsApp voice notes</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20PERSONAL%20NAME%20CORRECTION%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
         <!-- 2. NEW BABY'S LUCKY NAME -->
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-amber-400 relative">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg">★ MOST POPULAR</div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg" data-i18n="mostPop">★ MOST POPULAR</div>
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">BABY LUCKY NAME</span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="nm2Badge">BABY LUCKY NAME</span>
               <span class="text-xl">👶</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2">New Baby's Lucky Name</h3>
-            <p class="text-xs text-slate-300 mb-4">A lucky, meaningful name for your newborn.</p>
+            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2" data-i18n="nm2Title">New Baby's Lucky Name</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="nm2Desc">A lucky, meaningful name for your newborn.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>📞</span>
-              <span>Voice Notes or 15-Min Call</span>
+              <span data-i18n="delVoice15">Voice Notes or 15-Min Call</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 4,500</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 3–5 Names + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="4500">Rs 4,500</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="3–5 Names + Call" data-suffix-ur="3 تا 5 نام + کال">PKR • 3–5 Names + Call</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Lucky letters chosen per date of birth</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>3–5 best meaningful names with correct spelling</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Baby's lucky number &amp; colours guidance</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Voice notes or 15-min call</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm2F1">Lucky letters chosen per date of birth</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm2F2">3–5 best meaningful names with correct spelling</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm2F3">Baby's lucky number &amp; colours guidance</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featVoice15">Voice notes or 15-min call</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20NEW%20BABY%20LUCKY%20NAME%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
@@ -706,32 +821,32 @@
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-cyan-400 relative">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-wider">BUSINESS / BRAND NAME</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-wider" data-i18n="nm3Badge">BUSINESS / BRAND NAME</span>
               <span class="text-xl">🏢</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold text-white mb-2">Business / Brand Name</h3>
-            <p class="text-xs text-slate-300 mb-4">A business name that matches the owner's chart.</p>
+            <h3 class="cinzel text-xl font-extrabold text-white mb-2" data-i18n="nm3Title">Business / Brand Name</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="nm3Desc">A business name that matches the owner's chart.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>🎥</span>
-              <span>30-Min Audio/Video Call</span>
+              <span data-i18n="delCall30">30-Min Audio/Video Call</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 7,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • 3–5 Names + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="7000">Rs 7,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="3–5 Names + Call" data-suffix-ur="3 تا 5 نام + کال">PKR • 3–5 Names + Call</span>
             </div>
 
             <ul class="space-y-2 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>3–5 complete business names per owner's chart</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Brand lucky colour &amp; best launch date</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Business mobile number lucky digits guidance</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>30-min audio/video call</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm3F1">3–5 complete business names per owner's chart</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm3F2">Brand lucky colour &amp; best launch date</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="nm3F3">Business mobile number lucky digits guidance</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featCall30">30-min audio/video call</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20BUSINESS%20BRAND%20NAME%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
@@ -741,10 +856,10 @@
     <!-- SECTION 3C: MOBILE NUMEROLOGY PACKAGES -->
     <section id="mobile-packages" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2">MOBILE NUMEROLOGY</span>
-        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text">Mobile Numerology Packages</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">Your mobile number carries a vibration — check it, or choose a lucky one.</p>
-        <p class="text-amber-200/80 text-xs sm:text-sm mt-3">Prices in PKR • Reply within 24 hours (Analysis) • Book directly on WhatsApp (03305412777)</p>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="mbpTag">MOBILE NUMEROLOGY</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="mbpHeading">Mobile Numerology Packages</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="mbpSub">Your mobile number carries a vibration — check it, or choose a lucky one.</p>
+        <p class="text-amber-200/80 text-xs sm:text-sm mt-3" data-i18n="mobNote">Prices in PKR • Reply within 24 hours (Analysis) • Book directly on WhatsApp (03305412777)</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -753,69 +868,103 @@
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-slate-300">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider">MOBILE ANALYSIS</span>
+              <span class="px-3 py-1 rounded-full bg-slate-400/20 text-slate-200 text-xs font-bold uppercase tracking-wider" data-i18n="mb1Badge">MOBILE ANALYSIS</span>
               <span class="text-xl">📱</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold text-white mb-2">Current Mobile Number Analysis</h3>
-            <p class="text-xs text-slate-300 mb-4">Complete analysis of the number you already use.</p>
+            <h3 class="cinzel text-xl font-extrabold text-white mb-2" data-i18n="mb1Title">Current Mobile Number Analysis</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="mb1Desc">Complete analysis of the number you already use.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>🎙️</span>
-              <span>Delivery: WhatsApp Voice Notes</span>
+              <span data-i18n="delVoiceNotes">Delivery: WhatsApp Voice Notes</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 3,000</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Full Analysis</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="3000">Rs 3,000</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Full Analysis" data-suffix-ur="مکمل تجزیہ">PKR • Full Analysis</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Complete mobile number analysis per date of birth</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Effects of number pairs &amp; total</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Easy remedies — no need to change the SIM</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Reply within 24 hours</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb1F1">Complete mobile number analysis per date of birth</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb1F2">Effects of number pairs &amp; totals</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb1F3">Easy remedies — no need to change the SIM</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="featReply24">Reply within 24 hours</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20CURRENT%20MOBILE%20NUMBER%20ANALYSIS%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
         <!-- 2. NEW LUCKY NUMBER SELECTION -->
         <div class="royal-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-amber-400 relative">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg">★ MOST POPULAR</div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[11px] font-extrabold tracking-widest whitespace-nowrap shadow-lg" data-i18n="mostPop">★ MOST POPULAR</div>
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">LUCKY NUMBER</span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="mb2Badge">LUCKY NUMBER</span>
               <span class="text-xl">📱</span>
             </div>
-            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2">New Lucky Number Selection</h3>
-            <p class="text-xs text-slate-300 mb-4">Choose a lucky mobile number from your chart.</p>
+            <h3 class="cinzel text-xl font-extrabold gold-gradient-text mb-2" data-i18n="mb2Title">New Lucky Number Selection</h3>
+            <p class="text-xs text-slate-300 mb-4" data-i18n="mb2Desc">Choose a lucky mobile number from your chart.</p>
 
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-4 text-xs text-amber-200 font-semibold flex items-center gap-2">
               <span>📞</span>
-              <span>Voice Notes or 15-Min Audio/Video Call</span>
+              <span data-i18n="delVoiceCall15">Voice Notes or 15-Min Audio/Video Call</span>
             </div>
 
             <div class="my-4 text-center">
-              <span class="cinzel text-3xl font-black gold-gradient-text">Rs 4,500</span>
-              <span class="block text-[11px] text-slate-400 mt-1">PKR • Best Pick + Call</span>
+              <span class="cinzel text-3xl font-black gold-gradient-text price-val" data-pkr="4500">Rs 4,500</span>
+              <span class="block text-[11px] text-slate-400 mt-1 cur-tag" data-suffix-en="Best Pick + Call" data-suffix-ur="بہترین انتخاب + کال">PKR • Best Pick + Call</span>
             </div>
 
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Best lucky digits &amp; pairs per your chart</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Best pick from 3–5 numbers you send</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Career, business &amp; financial stability guidance</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F1">Best lucky digits &amp; pairs per your chart</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F2">Best pick from 3–5 numbers you send</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span data-i18n="mb2F3">Career, business &amp; financial stability guidance</span></li>
               <li class="flex items-start gap-2"><span class="text-amber-400">✔</span><span>Voice notes or 15-min audio/video call</span></li>
             </ul>
           </div>
 
           <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab%2C%20I%20want%20to%20inquire%20about%20the%20NEW%20LUCKY%20NUMBER%20SELECTION%20package." target="_blank" rel="noopener" class="w-full gold-btn py-3 px-4 rounded-xl text-center text-xs sm:text-sm block">
-            <span>Inquire on WhatsApp</span>
+            <span data-i18n="btnInquireWa">Inquire on WhatsApp</span>
           </a>
         </div>
 
+      </div>
+    </section>
+
+
+    <!-- SECTION 3D: CLIENT REVIEWS (real testimonials, names hidden) -->
+    <section id="reviews" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="revTag">CLIENT REVIEWS</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="revHeading">What Clients Say</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="revSub">Real words from real clients — names kept private.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <figure class="royal-card rounded-3xl p-6 flex flex-col justify-between">
+          <blockquote class="text-slate-200 text-sm sm:text-base leading-relaxed">&ldquo;About consultation, very informative many things new for, good Attitude. Thanks&rdquo;</blockquote>
+          <figcaption class="mt-4 text-amber-300 text-sm font-bold" data-i18n="revClient">— A Client</figcaption>
+        </figure>
+        <figure class="royal-card rounded-3xl p-6 flex flex-col justify-between">
+          <blockquote class="text-slate-200 text-sm sm:text-base leading-relaxed urdu-font" lang="ur" dir="rtl">&ldquo;آپ کی کنسلٹیشن کافی اچھی ہوتی ہیں، میں نے دوسری دفعہ آپ سے ریڈنگ لی، وہ بھی بہت ایکوریٹ نکلی، اور جب پہلی دفعہ بیٹے کے حوالے سے لی تھی تب بھی ایکوریٹ نکلی تھی۔ جو ریمیڈیز آپ بتاتے ہیں وہ بھی کافی ریزنیبل اور کام کی ہوتی ہیں۔&rdquo;</blockquote>
+          <figcaption class="mt-4 text-amber-300 text-sm font-bold" data-i18n="revClient">— A Client</figcaption>
+        </figure>
+        <figure class="royal-card rounded-3xl p-6 flex flex-col justify-between">
+          <blockquote class="text-slate-200 text-sm sm:text-base leading-relaxed urdu-font" lang="ur" dir="rtl">&ldquo;آسان طریقے سے بات سمجھائی، اللہ آپ کو کامیابی دے۔&rdquo;</blockquote>
+          <figcaption class="mt-4 text-amber-300 text-sm font-bold" data-i18n="revClient">— A Client</figcaption>
+        </figure>
+        <figure class="royal-card rounded-3xl p-6 flex flex-col justify-between border-amber-400/60">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-amber-300 text-lg leading-none">⭐</span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold" data-i18n="revAliTag">Platinum Package</span>
+            </div>
+            <blockquote class="text-slate-200 text-sm sm:text-base leading-relaxed">&ldquo;I highly recommend him! He is very humble, polite, and genuinely amazing at guiding people. The way he explains things and provides guidance is really impressive. His Platinum Package is absolutely worth it. The best part is that he provides a lifetime report, so you can seek guidance on any aspect of life whenever you need it. You can revisit the report and get insights and guidance on different matters throughout your life. Overall, an amazing experience. Highly recommended! ⭐&rdquo;</blockquote>
+          </div>
+          <figcaption class="mt-4 text-amber-300 text-sm font-bold" data-i18n="revClient">— A Client</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -917,55 +1066,80 @@
     <!-- SECTION 6: CONSULTATION BOOKING FORM -->
     <section id="booking" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2">BOOK YOUR CONSULTATION</span>
-        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text">Consultation Booking</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">Form bharein — WhatsApp khul jayega, aapka message pehle se likha hoga. Bas Send dabayein.</p>
-        <p class="text-amber-200/80 text-xs sm:text-sm mt-3">Reply within 24–48 hours • 100% private &amp; confidential • WhatsApp: 03305412777</p>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="bookTag">BOOK YOUR CONSULTATION</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="bookHeading">Consultation Booking</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="bookSub">Form bharein — WhatsApp khul jayega, aapka message pehle se likha hoga. Bas Send dabayein.</p>
+        <p class="text-amber-200/80 text-xs sm:text-sm mt-3" data-i18n="bookNote">Reply within 24–48 hours • 100% private &amp; confidential • WhatsApp: 03305412777</p>
       </div>
 
       <div class="royal-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
         <div class="space-y-5">
           <div>
-            <label for="bkName" class="block text-sm font-semibold text-amber-200 mb-2">Aapka Naam *</label>
+            <label for="bkName" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="bkLblName">Aapka Naam *</label>
             <input id="bkName" type="text" placeholder="e.g. Ahmed Khan" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div>
-            <label for="bkDob" class="block text-sm font-semibold text-amber-200 mb-2">Date of Birth *</label>
+            <label for="bkDob" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="bkLblDob">Date of Birth *</label>
             <input id="bkDob" type="date" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
           </div>
           <div>
-            <label for="bkQuestion" class="block text-sm font-semibold text-amber-200 mb-2">Aapka Sawal *</label>
+            <label for="bkQuestion" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="bkLblQ">Aapka Sawal *</label>
             <textarea id="bkQuestion" rows="3" placeholder="e.g. Meri naukri kab lagegi? Ya business ke baare mein sawal..." class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base"></textarea>
           </div>
           <div>
-            <label for="bkPackage" class="block text-sm font-semibold text-amber-200 mb-2">Package Select Karein *</label>
+            <label for="bkPackage" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="bkLblPkg">Package Select Karein *</label>
             <select id="bkPackage" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base">
-              <option value="">— Package select karein —</option>
-              <optgroup label="Main Consultation Packages">
-                <option value="Silver (Rs 3,000) — 1 Sawal">Silver — Rs 3,000 (1 Sawal)</option>
-                <option value="Gold (Rs 5,000) — 2 Sawal + 15-min Call">Gold — Rs 5,000 (2 Sawal + 15-min Call) ★ Most Popular</option>
-                <option value="Diamond (Rs 8,000) — Full Report + Marriage Match + 30-min Call">Diamond — Rs 8,000 (Full Report + Marriage Match + 30-min Call)</option>
-                <option value="Platinum (Rs 10,000) — Numerology + Astrology Chart + Yearly + 1-hour Call">Platinum — Rs 10,000 (Numerology + Astrology Chart + Yearly + 1-hour Call)</option>
+              <option value="" data-i18n="bkOptDefault">— Package select karein —</option>
+              <optgroup label="Main Consultation Packages" data-en="Main Consultation Packages" data-ur="اہم کنسلٹیشن پیکجز">
+                <option data-pkr="3000" data-base="Silver — {PRICE} (1 Sawal)" value="Silver (Rs 3,000) — 1 Sawal">Silver — Rs 3,000 (1 Sawal)</option>
+                <option data-pkr="5000" data-base="Gold — {PRICE} (2 Sawal + 15-min Call) ★ Most Popular" value="Gold (Rs 5,000) — 2 Sawal + 15-min Call">Gold — Rs 5,000 (2 Sawal + 15-min Call) ★ Most Popular</option>
+                <option data-pkr="8000" data-base="Diamond — {PRICE} (Full Report + Marriage Match + 30-min Call)" value="Diamond (Rs 8,000) — Full Report + Marriage Match + 30-min Call">Diamond — Rs 8,000 (Full Report + Marriage Match + 30-min Call)</option>
+                <option data-pkr="10000" data-base="Platinum — {PRICE} (Numerology + Astrology Chart + Yearly + 1-hour Call)" value="Platinum (Rs 10,000) — Numerology + Astrology Chart + Yearly + 1-hour Call">Platinum — Rs 10,000 (Numerology + Astrology Chart + Yearly + 1-hour Call)</option>
               </optgroup>
-              <optgroup label="Marriage Packages">
-                <option value="Basic Match Making (Rs 3,500)">Basic Match Making — Rs 3,500</option>
-                <option value="Complete Match Making (Rs 5,500)">Complete Match Making — Rs 5,500 ★ Most Popular</option>
-                <option value="Family / Multi-Rishta (Rs 8,500)">Family / Multi-Rishta — Rs 8,500</option>
+              <optgroup label="Marriage Packages" data-en="Marriage Packages" data-ur="شادی کے پیکجز">
+                <option data-pkr="3500" data-base="Basic Match Making — {PRICE}" value="Basic Match Making (Rs 3,500)">Basic Match Making — Rs 3,500</option>
+                <option data-pkr="5500" data-base="Complete Match Making — {PRICE} ★ Most Popular" value="Complete Match Making (Rs 5,500)">Complete Match Making — Rs 5,500 ★ Most Popular</option>
+                <option data-pkr="8500" data-base="Family / Multi-Rishta — {PRICE}" value="Family / Multi-Rishta (Rs 8,500)">Family / Multi-Rishta — Rs 8,500</option>
               </optgroup>
-              <optgroup label="Name Packages">
-                <option value="Personal Name Correction (Rs 3,000)">Personal Name Correction — Rs 3,000</option>
-                <option value="New Baby Lucky Name (Rs 4,500)">New Baby Lucky Name — Rs 4,500 ★ Most Popular</option>
-                <option value="Business / Brand Name (Rs 7,000)">Business / Brand Name — Rs 7,000</option>
+              <optgroup label="Name Packages" data-en="Name Packages" data-ur="نام کے پیکجز">
+                <option data-pkr="3000" data-base="Personal Name Correction — {PRICE}" value="Personal Name Correction (Rs 3,000)">Personal Name Correction — Rs 3,000</option>
+                <option data-pkr="4500" data-base="New Baby Lucky Name — {PRICE} ★ Most Popular" value="New Baby Lucky Name (Rs 4,500)">New Baby Lucky Name — Rs 4,500 ★ Most Popular</option>
+                <option data-pkr="7000" data-base="Business / Brand Name — {PRICE}" value="Business / Brand Name (Rs 7,000)">Business / Brand Name — Rs 7,000</option>
               </optgroup>
-              <optgroup label="Mobile Packages">
-                <option value="Current Mobile Number Analysis (Rs 3,000)">Current Mobile Number Analysis — Rs 3,000</option>
-                <option value="New Lucky Number Selection (Rs 4,500)">New Lucky Number Selection — Rs 4,500 ★ Most Popular</option>
+              <optgroup label="Mobile Packages" data-en="Mobile Packages" data-ur="موبائل پیکجز">
+                <option data-pkr="3000" data-base="Current Mobile Number Analysis — {PRICE}" value="Current Mobile Number Analysis (Rs 3,000)">Current Mobile Number Analysis — Rs 3,000</option>
+                <option data-pkr="4500" data-base="New Lucky Number Selection — {PRICE} ★ Most Popular" value="New Lucky Number Selection (Rs 4,500)">New Lucky Number Selection — Rs 4,500 ★ Most Popular</option>
               </optgroup>
             </select>
           </div>
-          <button type="button" onclick="sendBookingToWhatsApp()" class="w-full gold-btn py-3.5 px-4 rounded-xl text-center text-sm sm:text-base font-bold">💬 WhatsApp par Bhejein</button>
+          <button type="button" onclick="sendBookingToWhatsApp()" class="w-full gold-btn py-3.5 px-4 rounded-xl text-center text-sm sm:text-base font-bold" data-i18n="btnBookSend">💬 WhatsApp par Bhejein</button>
           <p id="bookingNote" class="hidden text-center text-xs sm:text-sm text-amber-200"></p>
-          <p class="text-center text-[11px] sm:text-xs text-slate-400">Aapki details 100% private rehti hain — kisi se share nahi ki jatin.</p>
+          <p class="text-center text-[11px] sm:text-xs text-slate-400" data-i18n="bookPrivacy">Aapki details 100% private rehti hain — kisi se share nahi ki jatin.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 6B: QUICK CONTACT -->
+    <section id="contact" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="contactTag">GET IN TOUCH</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="contactHeading">Quick Contact</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="contactSub">A general question? Send it here — no booking needed. Your message opens in WhatsApp, ready to send.</p>
+      </div>
+      <div class="royal-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
+        <div class="space-y-5">
+          <div>
+            <label for="ctName" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="lblContactName">Your Name</label>
+            <input id="ctName" type="text" placeholder="e.g. Ahmed Khan" class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" />
+          </div>
+          <div>
+            <label for="ctMsg" class="block text-sm font-semibold text-amber-200 mb-2" data-i18n="lblContactMsg">Your Message</label>
+            <textarea id="ctMsg" rows="3" placeholder="e.g. I have a question about..." class="w-full px-4 py-3.5 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base"></textarea>
+          </div>
+          <button type="button" onclick="sendQuickContact()" class="w-full gold-btn py-3.5 px-4 rounded-xl text-center text-sm sm:text-base font-bold" data-i18n="btnContactSend">Send on WhatsApp</button>
+          <p id="contactNote" class="hidden text-center text-xs sm:text-sm text-amber-200"></p>
+          <p class="text-center text-[11px] sm:text-xs text-slate-400" data-i18n="contactNote">Replies within 24 hours • 100% private</p>
         </div>
       </div>
     </section>
@@ -973,19 +1147,19 @@
     <!-- SECTION 7: FAQ CHATBOT -->
     <section id="faq" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2">FREQUENTLY ASKED QUESTIONS</span>
-        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text">Sawal Jawab — FAQ Assistant</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">Neeche sawal likhein ya aik sawal dabayein — foran jawab milega. Numerology reading ke liye booking form bharein.</p>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase block mb-2" data-i18n="faqTag">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="cinzel text-2xl sm:text-4xl font-extrabold gold-gradient-text" data-i18n="faqHeading">Sawal Jawab — FAQ Assistant</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="faqSub">Neeche sawal likhein ya aik sawal dabayein — foran jawab milega. Numerology reading ke liye booking form bharein.</p>
       </div>
 
       <div class="royal-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
         <div id="faqChat" class="space-y-3 max-h-80 overflow-y-auto pr-1 mb-5"></div>
         <div class="flex flex-wrap gap-2 mb-4" id="faqChips"></div>
         <div class="flex gap-2">
-          <input id="faqInput" type="text" placeholder="Apna sawal likhein..." class="flex-1 px-4 py-3 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" onkeydown="if(event.key==='Enter'){askFaq();}" />
-          <button type="button" onclick="askFaq()" class="gold-btn px-5 py-3 rounded-xl text-sm font-bold shrink-0">Bhejein</button>
+          <input id="faqInput" type="text" placeholder="Apna sawal likhein..." data-i18n-ph="faqPlaceholder" class="flex-1 px-4 py-3 rounded-xl bg-[#040B16]/90 border border-amber-500/40 text-white focus:outline-none focus:border-amber-400 text-sm sm:text-base" onkeydown="if(event.key==='Enter'){askFaq();}" />
+          <button type="button" onclick="askFaq()" class="gold-btn px-5 py-3 rounded-xl text-sm font-bold shrink-0" data-i18n="faqSend">Bhejein</button>
         </div>
-        <p class="text-center text-[11px] sm:text-xs text-slate-400 mt-4">Ye assistant sirf aam maloomat deta hai — fees, packages, tareeqa, payment. Reading aur zaicha Baber Shaykh khud karte hain.</p>
+        <p class="text-center text-[11px] sm:text-xs text-slate-400 mt-4" data-i18n="faqPrivacy">Ye assistant sirf aam maloomat deta hai — fees, packages, tareeqa, payment. Reading aur zaicha Baber Shaykh khud karte hain.</p>
       </div>
     </section>
 
@@ -1002,13 +1176,19 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/923305412777?text=Assalam-o-Alaikum%20Baber%20Shaykh%20Sahab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="wa-float">
+    <span class="wa-float-ring"></span>
+    <span class="wa-float-icon">💬</span>
+  </a>
+
   <!-- JavaScript Logic -->
   <script>
     let currentLang = 'en';
 
     const i18n = {
       en: {
-        navSubtitle: "Astrologer & Numerologist",
+        navSubtitle: "Numerologist & Astrologer",
         navCalc: "Chaldean & Lo Shu",
         navMobile: "Lucky Mobile & Vehicle",
         navPackages: "Packages",
@@ -1048,8 +1228,8 @@
         btnCheckCompatibility: "Check",
         pkgTag: "1-ON-1 PRIVATE CONSULTATIONS",
         pkgHeading: "4 Premium Consultation Packages",
-        pkgSub: "Prices are listed below in PKR. Select the package that matches your needs and book directly on WhatsApp (03305412777).",
-        pkgNote: "Prices in PKR • Delivery within 24–48 hours after payment confirmation • 100% private & confidential",
+        pkgSub: "Prices are listed below in {CUR}. Select the package that matches your needs and book directly on WhatsApp (03305412777).",
+        pkgNote: "Prices in {CUR} • Delivery within 24–48 hours after payment confirmation • 100% private & confidential",
         pkg1Badge: "SILVER PACKAGE (BASIC)",
         pkg1Title: "One Specific Question Consultation",
         pkg1Desc: "Get clear, detailed, and practical guidance for one urgent question.",
@@ -1094,10 +1274,127 @@
         socTag: "CONNECT ACROSS ALL PLATFORMS",
         socHeading: "Official Social Media & Channels",
         socSub: "Follow @BaberNumerologist for daily numerology predictions, Lo Shu Grid remedies, and astrological insights.",
+        "navAbout": "About",
+        "navReviews": "Reviews",
+        "navContact": "Contact",
+        "navBook": "Book Consultation",
+        "navFaq": "FAQ",
+        "mostPop": "★ MOST POPULAR",
+        "aboutTag": "ABOUT BABER",
+        "aboutHeading": "About Baber Shaykh",
+        "aboutText": "I'm Baber Shaykh — a Professional Numerologist based in Karachi, Pakistan. I work with authentic Chaldean Numerology and the Lo Shu Grid to guide you on your name, date of birth, mobile number, career, marriage and business — through private 1-on-1 WhatsApp consultations. Everything you share stays 100% private & confidential.",
+        "aboutP1": "Chaldean Numerology",
+        "aboutP2": "Lo Shu Grid",
+        "aboutP3": "1-on-1 WhatsApp Consultations",
+        "revTag": "CLIENT REVIEWS",
+        "revHeading": "What Clients Say",
+        "revSub": "Real words from real clients — names kept private.",
+        "revClient": "— A Client",
+        "revAliTag": "Platinum Package",
+        "contactTag": "GET IN TOUCH",
+        "contactHeading": "Quick Contact",
+        "contactSub": "A general question? Send it here — no booking needed. Your message opens in WhatsApp, ready to send.",
+        "lblContactName": "Your Name",
+        "lblContactMsg": "Your Message",
+        "btnContactSend": "Send on WhatsApp",
+        "contactNote": "Replies within 24 hours • 100% private",
+        "delVoiceNotes": "Delivery: WhatsApp Voice Notes",
+        "delVoice20": "Voice Notes or 20-Min Audio/Video Call",
+        "delVoice15": "Voice Notes or 15-Min Call",
+        "delVoiceCall15": "Voice Notes or 15-Min Audio/Video Call",
+        "delCall30": "30-Min Audio/Video Call",
+        "featReply24": "Reply within 24 hours",
+        "featVoice15": "Voice notes or 15-min call",
+        "featCall30": "30-min audio/video call",
+        "featWaNotes": "WhatsApp voice notes",
+        "marTag": "SHADI KI MUTABIQAT — MARRIAGE COMPATIBILITY",
+        "marHeading": "Marriage Compatibility Packages",
+        "marSub": "Choose the right match-making package for your rishta — every report is 100% private & confidential.",
+        "marNote": "Prices in {CUR} • Reply within 24 hours (Basic) • Book directly on WhatsApp (03305412777)",
+        "mar1Badge": "BASIC MATCH MAKING",
+        "mar1Title": "Basic Match Making",
+        "mar1Desc": "Numerology comparison for one rishta (two people).",
+        "mar1F1": "Numerology comparison of 1 rishta (2 persons)",
+        "mar1F2": "Temperament & mental compatibility summary",
+        "mar1F4": "100% private & confidential",
+        "mar2Badge": "COMPLETE MATCH MAKING",
+        "mar2Title": "Complete Match Making",
+        "mar2Desc": "Full numerology + zaicha comparison for one couple.",
+        "mar2F1": "Complete numerology + astrology (zaicha) comparison",
+        "mar2F2": "Marital, family & financial stability review",
+        "mar2F3": "Easy remedies (remedies)",
+        "mar2F4": "Voice notes or 20-min audio/video call",
+        "mar3Badge": "FAMILY / MULTI-RISHTA",
+        "mar3Title": "Family / Multi-Rishta Package",
+        "mar3Desc": "Compare up to three rishtas side by side.",
+        "mar3F1": "Full comparative review of up to 3 rishtas",
+        "mar3F2": "Short PDF summary + best time for marriage",
+        "mar3F4": "Each extra rishta: {PRICE}",
+        "nameTag": "NAAM KI DRUSTI — NAME CORRECTION & NAMING",
+        "nameHeading": "Name Correction & Naming Packages",
+        "nameSub": "The right name, the right spelling — chosen from your date of birth and chart.",
+        "nameNote": "Prices in {CUR} • 100% private & confidential • Book directly on WhatsApp (03305412777)",
+        "nm1Badge": "NAME CORRECTION",
+        "nm1Title": "Personal Name Correction",
+        "nm1Desc": "Fix your name's vibration — without changing the name.",
+        "nm1F1": "Name + date of birth vibration check",
+        "nm1F2": "Spelling correction only — name stays the same",
+        "nm1F3": "How to use the new spelling",
+        "nm2Badge": "BABY LUCKY NAME",
+        "nm2Title": "New Baby's Lucky Name",
+        "nm2Desc": "A lucky, meaningful name for your newborn.",
+        "nm2F1": "Lucky letters chosen per date of birth",
+        "nm2F2": "3–5 best meaningful names with correct spelling",
+        "nm2F3": "Baby's lucky number & colours guidance",
+        "nm3Badge": "BUSINESS / BRAND NAME",
+        "nm3Title": "Business / Brand Name",
+        "nm3Desc": "A business name that matches the owner's chart.",
+        "nm3F1": "3–5 complete business names per owner's chart",
+        "nm3F2": "Brand lucky colour & best launch date",
+        "nm3F3": "Business mobile number lucky digits guidance",
+        "mbpTag": "MOBILE NUMEROLOGY",
+        "mbpHeading": "Mobile Numerology Packages",
+        "mbpSub": "Your mobile number carries a vibration — check it, or choose a lucky one.",
+        "mobNote": "Prices in {CUR} • Reply within 24 hours (Analysis) • Book directly on WhatsApp (03305412777)",
+        "mb1Badge": "MOBILE ANALYSIS",
+        "mb1Title": "Current Mobile Number Analysis",
+        "mb1Desc": "Complete analysis of the number you already use.",
+        "mb1F1": "Complete mobile number analysis per date of birth",
+        "mb1F2": "Effects of number pairs & total",
+        "mb1F3": "Easy remedies — no need to change the SIM",
+        "mb2Badge": "LUCKY NUMBER",
+        "mb2Title": "New Lucky Number Selection",
+        "mb2Desc": "Choose a lucky mobile number from your chart.",
+        "mb2F1": "Best lucky digits & pairs per your chart",
+        "mb2F2": "Best pick from 3–5 numbers you send",
+        "mb2F3": "Career, business & financial stability guidance",
+        "morePkg": "More specialised packages:",
+        "moreMar": "💍 Marriage Packages",
+        "moreName": "✍️ Name Packages",
+        "moreMob": "📱 Mobile Packages",
+        "bookTag": "BOOK YOUR CONSULTATION",
+        "bookHeading": "Consultation Booking",
+        "bookSub": "Fill the form — WhatsApp will open with your message ready. Just press Send.",
+        "bookNote": "Reply within 24–48 hours • 100% private & confidential • WhatsApp: 03305412777",
+        "bkLblName": "Your Name *",
+        "bkLblDob": "Date of Birth *",
+        "bkLblQ": "Your Question *",
+        "bkLblPkg": "Select a Package *",
+        "bkOptDefault": "— Select a package —",
+        "btnBookSend": "💬 Send on WhatsApp",
+        "bookPrivacy": "Your details stay 100% private — never shared with anyone.",
+        "faqTag": "FREQUENTLY ASKED QUESTIONS",
+        "faqHeading": "Questions & Answers — FAQ Assistant",
+        "faqSub": "Type a question below or tap one — you'll get an instant answer. For a numerology reading, fill the booking form.",
+        "faqPlaceholder": "Type your question...",
+        "faqSend": "Send",
+        "faqPrivacy": "This assistant only gives general information — fees, packages, process, payment. Readings and charts are done by Baber Shaykh himself.",
+        "fxNotePkr": "Prices in PKR • 1 USD ≈ Rs 276.17 (rate checked 8 Dec 2026)",
+        "fxNoteUsd": "Prices in USD — approximate • 1 USD ≈ Rs 276.17 (rate checked 8 Dec 2026)",
         footerCopy: "Trusted Guidance For A Better Tomorrow • WhatsApp: 0330-5412777"
       },
       ur: {
-        navSubtitle: "ماہرِ علمِ نجوم و علمِ الاعداد",
+        navSubtitle: "ماہرِ علمِ الاعداد و علمِ نجوم",
         navCalc: "کالڈین اور لوشو گرڈ",
         navMobile: "لکی موبائل اور گاڑی نمبر",
         navPackages: "کنسلٹیشن پیکجز",
@@ -1137,8 +1434,8 @@
         btnCheckCompatibility: "چیک کریں",
         pkgTag: "ون آن ون پرائیویٹ کنسلٹیشن",
         pkgHeading: "4 پریمیئم کنسلٹیشن پیکجز",
-        pkgSub: "نیچے قیمتیں روپے میں درج ہیں۔ اپنی ضرورت کے مطابق پیکج منتخب کریں اور بکنگ کے لیے واٹس ایپ (03305412777) پر رابطہ کریں۔",
-        pkgNote: "قیمتیں روپے میں ہیں • ادائیگی کی تصدیق کے بعد 24–48 گھنٹوں میں ڈیلیوری • 100% پرائیویٹ اور رازدارانہ",
+        pkgSub: "نیچے قیمتیں {CUR} میں درج ہیں۔ اپنی ضرورت کے مطابق پیکج منتخب کریں اور بکنگ کے لیے واٹس ایپ (03305412777) پر رابطہ کریں۔",
+        pkgNote: "قیمتیں {CUR} میں ہیں • ادائیگی کی تصدیق کے بعد 24–48 گھنٹوں میں ڈیلیوری • 100% پرائیویٹ اور رازدارانہ",
         pkg1Badge: "سلور پیکج (بیسک)",
         pkg1Title: "ایک مخصوص سوال کی کنسلٹیشن",
         pkg1Desc: "کسی بھی ایک اہم اور فوری مسئلے کے لیے واضح، تفصیلی اور عملی رہنمائی حاصل کریں۔",
@@ -1183,6 +1480,123 @@
         socTag: "تمام پلیٹ فارمز پر جڑیں",
         socHeading: "آفیشل سوشل میڈیا اور چینلز",
         socSub: "روزانہ نیومرولوجی معلومات اور روحانی وظائف کے لیے @BaberNumerologist کو فالو کریں۔",
+        "navAbout": "میرے بارے میں",
+        "navReviews": "کلائنٹس کی رائے",
+        "navContact": "رابطہ کریں",
+        "navBook": "بکنگ کریں",
+        "navFaq": "سوالات",
+        "mostPop": "★ سب سے مقبول",
+        "aboutTag": "میرے بارے میں",
+        "aboutHeading": "بابر شیخ کے بارے میں",
+        "aboutText": "میں بابر شیخ ہوں — کراچی، پاکستان سے پیشہ ور نیومرولوجسٹ۔ میں مستند کالڈین نیومرولوجی اور لوشو گرڈ کی روشنی میں آپ کے نام، تاریخِ پیدائش، موبائل نمبر، کیریئر، شادی اور کاروبار کی رہنمائی کرتا ہوں — ون آن ون واٹس ایپ کنسلٹیشن کے ذریعے۔ آپ کی ہر بات 100% پرائیویٹ اور رازدارانہ رہتی ہے۔",
+        "aboutP1": "کالڈین نیومرولوجی",
+        "aboutP2": "لوشو گرڈ",
+        "aboutP3": "ون آن ون واٹس ایپ کنسلٹیشن",
+        "revTag": "کلائنٹس کی رائے",
+        "revHeading": "کلائنٹس کیا کہتے ہیں",
+        "revSub": "حقیقی کلائنٹس کے حقیقی الفاظ — نام پوشیدہ رکھے گئے ہیں۔",
+        "revClient": "— ایک کلائنٹ",
+        "revAliTag": "پلاٹینم پیکج",
+        "contactTag": "رابطہ کریں",
+        "contactHeading": "فوری رابطہ",
+        "contactSub": "کوئی عام سوال ہے؟ یہیں بھیجیں — بکنگ کی ضرورت نہیں۔ آپ کا پیغام واٹس ایپ میں تیار کھلے گا۔",
+        "lblContactName": "آپ کا نام",
+        "lblContactMsg": "آپ کا پیغام",
+        "btnContactSend": "واٹس ایپ پر بھیجیں",
+        "contactNote": "جواب 24 گھنٹوں میں • 100% پرائیویٹ",
+        "delVoiceNotes": "ڈیلیوری: واٹس ایپ وائس نوٹس",
+        "delVoice20": "وائس نوٹس یا 20 منٹ آڈیو/ویڈیو کال",
+        "delVoice15": "وائس نوٹس یا 15 منٹ کال",
+        "delVoiceCall15": "وائس نوٹس یا 15 منٹ آڈیو/ویڈیو کال",
+        "delCall30": "30 منٹ آڈیو/ویڈیو کال",
+        "featReply24": "24 گھنٹوں میں جواب",
+        "featVoice15": "وائس نوٹس یا 15 منٹ کال",
+        "featCall30": "30 منٹ آڈیو/ویڈیو کال",
+        "featWaNotes": "واٹس ایپ وائس نوٹس",
+        "marTag": "شادی کی مطابقت — میرج کمپیٹیبلٹی",
+        "marHeading": "شادی کی مطابقت کے پیکجز",
+        "marSub": "اپنے رشتے کے لیے درست پیکج منتخب کریں — ہر رپورٹ 100% پرائیویٹ اور رازدارانہ ہے۔",
+        "marNote": "قیمتیں {CUR} میں • جواب 24 گھنٹوں میں (بیسک) • بکنگ کے لیے واٹس ایپ (03305412777)",
+        "mar1Badge": "بیسک میچ میکنگ",
+        "mar1Title": "بیسک میچ میکنگ",
+        "mar1Desc": "ایک رشتے (دو افراد) کا نیومرولوجی موازنہ۔",
+        "mar1F1": "ایک رشتے (2 افراد) کا نیومرولوجی موازنہ",
+        "mar1F2": "مزاج اور ذہنی ہم آہنگی کا خلاصہ",
+        "mar1F4": "100% پرائیویٹ اور رازدارانہ",
+        "mar2Badge": "کمپلیٹ میچ میکنگ",
+        "mar2Title": "کمپلیٹ میچ میکنگ",
+        "mar2Desc": "ایک جوڑے کا مکمل نیومرولوجی اور زائچہ موازنہ۔",
+        "mar2F1": "مکمل نیومرولوجی اور آسٹرولوجی (زائچہ) موازنہ",
+        "mar2F2": "ازدواجی، خاندانی اور مالی استحکام کا جائزہ",
+        "mar2F3": "آسان روحانی علاج (ریمیڈیز)",
+        "mar2F4": "وائس نوٹس یا 20 منٹ آڈیو/ویڈیو کال",
+        "mar3Badge": "فیملی / ملٹی رشتہ",
+        "mar3Title": "فیملی / ملٹی رشتہ پیکج",
+        "mar3Desc": "تین رشتوں کا ایک ساتھ موازنہ کریں۔",
+        "mar3F1": "تین رشتوں کا مکمل تقابلی جائزہ",
+        "mar3F2": "مختصر PDF خلاصہ اور شادی کا بہترین وقت",
+        "mar3F4": "ہر اضافی رشتہ: {PRICE}",
+        "nameTag": "نام کی درستگی — نام رکھنا اور اصلاح",
+        "nameHeading": "نام کی اصلاح اور نام رکھنے کے پیکجز",
+        "nameSub": "صحیح نام، صحیح ہجے — آپ کی تاریخِ پیدائش اور زائچے کے مطابق۔",
+        "nameNote": "قیمتیں {CUR} میں • 100% پرائیویٹ اور رازدارانہ • بکنگ کے لیے واٹس ایپ (03305412777)",
+        "nm1Badge": "نام کی اصلاح",
+        "nm1Title": "ذاتی نام کی اصلاح",
+        "nm1Desc": "نام بدلے بغیر، اپنے نام کی وائبریشن درست کریں۔",
+        "nm1F1": "نام اور تاریخِ پیدائش کی وائبریشن چیک",
+        "nm1F2": "صرف ہجے کی اصلاح — نام وہی رہے گا",
+        "nm1F3": "نئے ہجے استعمال کرنے کا طریقہ",
+        "nm2Badge": "بچے کا لکی نام",
+        "nm2Title": "نومولود کا لکی نام",
+        "nm2Desc": "اپنے نومولود کے لیے لکی اور بامعنی نام۔",
+        "nm2F1": "تاریخِ پیدائش کے مطابق لکی حروف کا انتخاب",
+        "nm2F2": "3 تا 5 بہترین بامعنی نام، درست ہجے کے ساتھ",
+        "nm2F3": "بچے کے لکی نمبر اور رنگوں کی رہنمائی",
+        "nm3Badge": "کاروباری / برانڈ نام",
+        "nm3Title": "کاروباری / برانڈ نام",
+        "nm3Desc": "مالک کے زائچے سے مطابقت رکھنے والا کاروباری نام۔",
+        "nm3F1": "مالک کے زائچے کے مطابق 3 تا 5 مکمل کاروباری نام",
+        "nm3F2": "برانڈ کا لکی رنگ اور بہترین آغاز کی تاریخ",
+        "nm3F3": "کاروباری موبائل نمبر کے لکی ہندسوں کی رہنمائی",
+        "mbpTag": "موبائل نیومرولوجی",
+        "mbpHeading": "موبائل نیومرولوجی پیکجز",
+        "mbpSub": "آپ کے موبائل نمبر کی اپنی وائبریشن ہے — اسے چیک کریں، یا لکی نمبر منتخب کریں۔",
+        "mobNote": "قیمتیں {CUR} میں • جواب 24 گھنٹوں میں (تجزیہ) • بکنگ کے لیے واٹس ایپ (03305412777)",
+        "mb1Badge": "موبائل تجزیہ",
+        "mb1Title": "موجودہ موبائل نمبر کا تجزیہ",
+        "mb1Desc": "جو نمبر آپ پہلے سے استعمال کر رہے ہیں، اس کا مکمل تجزیہ۔",
+        "mb1F1": "تاریخِ پیدائش کے مطابق موبائل نمبر کا مکمل تجزیہ",
+        "mb1F2": "نمبروں کی جوڑیوں اور مجموعے کے اثرات",
+        "mb1F3": "آسان روحانی علاج — سم تبدیل کرنے کی ضرورت نہیں",
+        "mb2Badge": "لکی نمبر",
+        "mb2Title": "نیا لکی نمبر منتخب کریں",
+        "mb2Desc": "اپنے زائچے سے لکی موبائل نمبر منتخب کریں۔",
+        "mb2F1": "آپ کے زائچے کے مطابق بہترین لکی ہندسے اور جوڑیاں",
+        "mb2F2": "آپ کے بھیجے گئے 3 تا 5 نمبروں میں سے بہترین انتخاب",
+        "mb2F3": "کیریئر، کاروبار اور مالی استحکام کی رہنمائی",
+        "morePkg": "مزید مخصوص پیکجز:",
+        "moreMar": "💍 شادی کے پیکجز",
+        "moreName": "✍️ نام کے پیکجز",
+        "moreMob": "📱 موبائل پیکجز",
+        "bookTag": "اپنی کنسلٹیشن بک کریں",
+        "bookHeading": "کنسلٹیشن بکنگ",
+        "bookSub": "فارم بھریں — واٹس ایپ کھل جائے گا، آپ کا پیغام پہلے سے لکھا ہوگا۔ بس بھیجیں دبائیں۔",
+        "bookNote": "جواب 24 تا 48 گھنٹوں میں • 100% پرائیویٹ اور رازدارانہ • واٹس ایپ: 03305412777",
+        "bkLblName": "آپ کا نام *",
+        "bkLblDob": "تاریخِ پیدائش *",
+        "bkLblQ": "آپ کا سوال *",
+        "bkLblPkg": "پیکج منتخب کریں *",
+        "bkOptDefault": "— پیکج منتخب کریں —",
+        "btnBookSend": "💬 واٹس ایپ پر بھیجیں",
+        "bookPrivacy": "آپ کی تفصیلات 100% پرائیویٹ رہتی ہیں — کسی سے شیئر نہیں کی جاتیں۔",
+        "faqTag": "اکثر پوچھے جانے والے سوالات",
+        "faqHeading": "سوال جواب — ایف اے کیو اسسٹنٹ",
+        "faqSub": "نیچے سوال لکھیں یا ایک سوال دبائیں — فوراً جواب ملے گا۔ نیومرولوجی ریڈنگ کے لیے بکنگ فارم بھریں۔",
+        "faqPlaceholder": "اپنا سوال لکھیں...",
+        "faqSend": "بھیجیں",
+        "faqPrivacy": "یہ اسسٹنٹ صرف عام معلومات دیتا ہے — فیس، پیکجز، طریقہ، ادائیگی۔ ریڈنگ اور زائچہ بابر شیخ خود کرتے ہیں۔",
+        "fxNotePkr": "قیمتیں روپے میں ہیں • 1 ڈالر ≈ 276.17 روپے (ریٹ 8 دسمبر 2026)",
+        "fxNoteUsd": "قیمتیں ڈالر میں تقریباً ہیں • 1 ڈالر ≈ 276.17 روپے (ریٹ 8 دسمبر 2026)",
         footerCopy: "بہتر کل کے لیے قابلِ اعتماد رہنمائی • واٹس ایپ: 03305412777"
       }
     };
@@ -1442,13 +1856,108 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18n[currentLang][key]) {
-          el.textContent = i18n[currentLang][key];
+          let txt = i18n[currentLang][key];
+          txt = txt.replaceAll('{CUR}', currentCurrency === 'PKR' ? 'PKR' : 'USD');
+          txt = txt.replaceAll('{PRICE}', fmtPrice(2000));
+          el.textContent = txt;
         }
       });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (i18n[currentLang][key]) el.placeholder = i18n[currentLang][key];
+      });
+      document.querySelectorAll('optgroup[data-en]').forEach(o => {
+        o.label = currentLang === 'ur' ? o.dataset.ur : o.dataset.en;
+      });
+      if (currentLang === 'ur') loadJameelFont();
+      setCurrency(currentCurrency);
 
       calculateLoShuAndName();
       checkMobileAndVehicle();
       renderPlanets(selectedPlanet);
+    }
+
+
+    // ---- Currency toggle (PKR base, USD approximate) ----
+    const FX_RATE = 276.17; // 1 USD = Rs 276.17, checked 8 Dec 2026 (open.er-api.com + exchangerate-api.com)
+    let currentCurrency = 'PKR';
+    function fmtPrice(pkr) {
+      const n = Number(pkr);
+      if (currentCurrency === 'PKR') return 'Rs ' + n.toLocaleString('en-US');
+      return '≈ $' + (n / FX_RATE).toFixed(2);
+    }
+    function setCurrency(cur) {
+      currentCurrency = cur;
+      document.querySelectorAll('.price-val').forEach(el => { el.textContent = fmtPrice(el.dataset.pkr); });
+      document.querySelectorAll('.cur-tag').forEach(el => {
+        const suf = currentLang === 'ur' ? (el.dataset.suffixUr || el.dataset.suffixEn) : el.dataset.suffixEn;
+        el.textContent = (currentCurrency === 'PKR' ? 'PKR' : 'USD') + ' • ' + suf;
+      });
+      document.querySelectorAll('#bkPackage option[data-pkr]').forEach(o => {
+        o.textContent = o.dataset.base.replace('{PRICE}', fmtPrice(o.dataset.pkr));
+      });
+      const fx = document.getElementById('fxNote');
+      if (fx) fx.textContent = i18n[currentLang][currentCurrency === 'PKR' ? 'fxNotePkr' : 'fxNoteUsd'];
+      const pk = document.getElementById('curPkr'), us = document.getElementById('curUsd');
+      if (pk && us) {
+        pk.className = 'px-1.5 py-0.5 rounded-full ' + (currentCurrency === 'PKR' ? 'bg-amber-400 text-slate-950' : 'text-amber-200');
+        us.className = 'px-1.5 py-0.5 rounded-full ' + (currentCurrency === 'USD' ? 'bg-amber-400 text-slate-950' : 'text-amber-200');
+      }
+    }
+    function toggleCurrency() { setCurrency(currentCurrency === 'PKR' ? 'USD' : 'PKR'); }
+
+    // ---- Jameel Noori Nastaleeq, lazy-loaded (5.3 MB subset — only when Urdu is needed) ----
+    let jameelLoaded = false;
+    function loadJameelFont() {
+      if (jameelLoaded) return;
+      jameelLoaded = true;
+      const st = document.createElement('style');
+      st.textContent = "@font-face { font-family: 'Jameel Noori Nastaleeq'; font-style: normal; font-weight: 400; font-display: swap; src: url('JameelNooriNastaleeq-subset.woff2') format('woff2'); }";
+      document.head.appendChild(st);
+      if (document.fonts && document.fonts.load) { document.fonts.load('16px "Jameel Noori Nastaleeq"', 'بابر'); }
+    }
+
+    // ---- Quick Contact form -> WhatsApp ----
+    function sendQuickContact() {
+      const name = document.getElementById('ctName').value.trim();
+      const msg = document.getElementById('ctMsg').value.trim();
+      const note = document.getElementById('contactNote');
+      if (!name || !msg) {
+        note.textContent = currentLang === 'ur' ? 'براہِ کرم اپنا نام اور پیغام دونوں لکھیں۔' : 'Please write both your name and your message.';
+        note.classList.remove('hidden');
+        return;
+      }
+      const text = 'Assalam-o-Alaikum Baber Shaykh Sahab,\nMera naam ' + name + ' hai.\n' + msg;
+      window.open('https://wa.me/923305412777?text=' + encodeURIComponent(text), '_blank');
+      note.textContent = currentLang === 'ur' ? 'واٹس ایپ کھل گیا ہے — پیغام تیار ہے، بس بھیجیں دبائیں۔' : 'WhatsApp opened — your message is ready, just press Send.';
+      note.classList.remove('hidden');
+    }
+
+    // ---- FAQ fee answer follows the currency toggle ----
+    function faqFeeAnswer() {
+      const p = (n) => fmtPrice(n);
+      if (currentLang === 'ur') {
+        return 'اہم پیکجز: سلور ' + p(3000) + ' (1 سوال)، گولڈ ' + p(5000) + ' (2 سوالات + 15 منٹ کال) — سب سے مقبول، ڈائمنڈ ' + p(8000) + ' (مکمل رپورٹ + شادی میچ + 30 منٹ کال)، پلاٹینم ' + p(10000) + ' (نیومرولوجی + آسٹرولوجی چارٹ + سالانہ + 1 گھنٹہ کال)۔ شادی، نام اور موبائل کے الگ پیکجز بھی ہیں — اوپر پیکجز سیکشن میں دیکھ لیں۔ جواب 24–48 گھنٹوں میں ملتا ہے۔';
+      }
+      return 'Main packages: Silver ' + p(3000) + ' (1 question), Gold ' + p(5000) + ' (2 questions + 15-min call) — most popular, Diamond ' + p(8000) + ' (full report + marriage match + 30-min call), Platinum ' + p(10000) + ' (numerology + astrology chart + yearly + 1-hour call). Marriage, name and mobile packages are listed separately — see the Packages section above. Reply within 24–48 hours.';
+    }
+
+    // ---- Scroll reveal animation ----
+    function initReveal() {
+      const els = document.querySelectorAll('main section');
+      els.forEach(el => el.classList.add('reveal'));
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('visible')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+      const rev = document.getElementById('reviews');
+      if (rev) {
+        const io2 = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { loadJameelFont(); io2.disconnect(); } });
+        }, { threshold: 0.1 });
+        io2.observe(rev);
+      }
     }
 
     // Cosmic Background Animation
@@ -1521,7 +2030,7 @@
 
     // ---- FAQ Assistant (rule-based, no AI, no readings) ----
     const FAQ_DATA = [
-      { keys: ['fee', 'fees', 'price', 'charges', 'kitne', 'package', 'packages', 'rate'], q: 'Fees / package kitne ka hai?', a: 'Main packages: Silver Rs 3,000 (1 sawal), Gold Rs 5,000 (2 sawal + 15-min call) — sab se popular, Diamond Rs 8,000 (full report + marriage match + 30-min call), Platinum Rs 10,000 (numerology + astrology chart + yearly + 1-hour call). Shadi, naam aur mobile ke alag packages bhi hain — upar Packages section mein dekh lein. Jawab 24–48 ghanton mein milta hai.' },
+      { keys: ['fee', 'fees', 'price', 'charges', 'kitne', 'package', 'packages', 'rate'], q: 'Fees / package kitne ka hai?', dynamic: 'fee', a: '' },
       { keys: ['kaise', 'process', 'tareeqa', 'consultation', 'kaam'], q: 'Consultation kaise hoti hai?', a: 'Booking form bharein (naam, date of birth, sawal, package) — WhatsApp par message chala jayega. Baber Shaykh khud jawab dete hain: voice notes ya call par. Koi form ya app download nahi karni.' },
       { keys: ['payment', 'pay', 'easypaisa', 'jazzcash', 'nayapay', 'paisa', 'paise'], q: 'Payment kaise karun?', a: 'EasyPaisa / JazzCash / NayaPay — number 03331361696 (Babar Shaikh). Payment ke baad screenshot WhatsApp number 03305412777 par share kar dein.' },
       { keys: ['kab', 'time', 'der', 'delay', 'jawab'], q: 'Jawab kab milega?', a: '24–48 ghanton mein jawab mil jata hai. Silver/Gold aam tor par jaldi, Diamond/Platinum report ke sath 48 ghante tak.' },
@@ -1551,7 +2060,9 @@
         item.keys.forEach(k => { if (t.indexOf(k) !== -1) score++; });
         if (score > bestScore) { bestScore = score; best = item; }
       });
-      return best ? best.a : null;
+      if (!best) return null;
+      if (best.dynamic === 'fee') return faqFeeAnswer();
+      return best.a;
     }
     function askFaq() {
       const input = document.getElementById('faqInput');
@@ -1599,6 +2110,8 @@
       renderPlanets(1);
       initCosmos();
       initFaqBot();
+      setCurrency('PKR');
+      initReveal();
     });
   </script>
 </body>
