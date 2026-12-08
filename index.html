@@ -45,7 +45,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
   <style>
     :root {
       --gold-light: #FFF3B0;
@@ -113,6 +113,13 @@
     }
     .cinzel {
       font-family: 'Cinzel', serif;
+    }
+    /* Zodiac glyphs: solid gold + a symbols font. The gold-gradient-text
+       (background-clip:text) made every glyph render as an identical gold
+       disc, because these symbols need a real symbol font, not a gradient. */
+    .burj-glyph {
+      font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif;
+      color: #F9E498;
     }
     /* Urdu mode: headings become Urdu text. Cinzel has no Urdu glyphs, so
        without this the browser falls back to system Naskh (the wrong look).
@@ -1922,7 +1929,7 @@
       const ur = currentLang === 'ur';
       box.innerHTML = burjData.map(b => `
         <div class="royal-card rounded-3xl p-5 sm:p-6 text-center">
-          <div class="text-4xl sm:text-5xl leading-none gold-gradient-text">${b.glyph}</div>
+          <div class="burj-glyph text-4xl sm:text-5xl leading-none">${b.glyph}</div>
           <div class="${ur ? 'urdu-font' : 'cinzel'} text-xl sm:text-2xl font-bold gold-gradient-text mt-2">${ur ? b.ur : b.en}</div>
           <div class="mt-3 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
             <div>
