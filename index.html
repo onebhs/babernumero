@@ -1990,6 +1990,7 @@
       checkMobileAndVehicle();
       renderPlanets(selectedPlanet);
       renderBurj();
+      initFaqBot();
     }
 
 
@@ -2147,26 +2148,29 @@
       note.classList.remove('hidden');
     }
 
-    // ---- FAQ Assistant (rule-based, no AI, no readings) ----
+    // ---- FAQ Assistant (rule-based, no AI, no readings) — bilingual: EN + Urdu script ----
+    const FAQ_GREET_EN = 'Assalam-o-Alaikum! I am the FAQ Assistant. Ask any common question — fees, packages, payment, process. Tap a question below or type one.';
+    const FAQ_GREET_UR = 'السلام علیکم! میں ایف اے کیو اسسٹنٹ ہوں۔ فیس، پیکجز، ادائیگی، طریقہ — کوئی بھی عام سوال پوچھیں۔ نیچے سوال دبائیں یا لکھیں۔';
     const FAQ_DATA = [
-      { keys: ['fee', 'fees', 'price', 'charges', 'kitne', 'package', 'packages', 'rate'], q: 'Fees / package kitne ka hai?', dynamic: 'fee', a: '' },
-      { keys: ['kaise', 'process', 'tareeqa', 'consultation', 'kaam'], q: 'Consultation kaise hoti hai?', a: 'Booking form bharein (naam, date of birth, sawal, package) — WhatsApp par message chala jayega. Baber Shaykh khud jawab dete hain: voice notes ya call par. Koi form ya app download nahi karni.' },
-      { keys: ['payment', 'pay', 'easypaisa', 'jazzcash', 'nayapay', 'paisa', 'paise'], q: 'Payment kaise karun?', a: 'EasyPaisa / JazzCash / NayaPay — number 03331361696 (Babar Shaikh). Payment ke baad screenshot WhatsApp number 03305412777 par share kar dein.' },
-      { keys: ['kab', 'time', 'der', 'delay', 'jawab'], q: 'Jawab kab milega?', a: '24–48 ghanton mein jawab mil jata hai. Silver/Gold aam tor par jaldi, Diamond/Platinum report ke sath 48 ghante tak.' },
-      { keys: ['private', 'privacy', 'secret', 'confidential'], q: 'Meri details private rahengi?', a: 'Ji, 100% private. Aapki naam, date of birth aur sawal kisi se share nahi kiye jate.' },
-      { keys: ['guarantee', '100%', 'yakeen', 'pakka'], q: 'Kya 100% guarantee hai?', a: '100% guarantee kehne wale jhoot bolte hain — taqdeer sirf Allah badalta hai. Baber Shaykh sirf adad ki roshni mein rehnumai karte hain.' },
-      { keys: ['shadi', 'marriage', 'rishta', 'match'], q: 'Shadi / rishta match karwana hai?', a: 'Shadi packages: Basic Match Making Rs 3,500, Complete Rs 5,500 (sab se popular), Family / Multi-Rishta Rs 8,500. Details Marriage Packages section mein hain — booking form se bhi select kar sakte hain.' },
-      { keys: ['naam', 'name', 'spelling'], q: 'Naam ki durusti / baby ka naam?', a: 'Name packages: Personal Name Correction Rs 3,000, New Baby Lucky Name Rs 4,500 (sab se popular), Business / Brand Name Rs 7,000. Details Name Packages section mein hain.' },
-      { keys: ['mobile', 'number', 'sim'], q: 'Mobile number lucky hai?', a: 'Mobile packages: Current Mobile Number Analysis Rs 3,000, New Lucky Number Selection Rs 4,500. Website par Lucky Mobile checker se bhi khud check kar sakte hain.' },
-      { keys: ['contact', 'rabta', 'whatsapp', 'number'], q: 'Rabta kaise karun?', a: 'WhatsApp: 03305412777. Channel: whatsapp.com/channel/0029VatH2ph4IBhDlSVRMX1P — rozana remedies aur updates ke liye join karein.' }
+      { keys: ['fee', 'fees', 'price', 'charges', 'kitne', 'package', 'packages', 'rate', 'فیس', 'قیمت', 'پیکج'], q: 'What are the fees / packages?', qUr: 'فیس / پیکج کتنے کا ہے؟', dynamic: 'fee', a: '', aUr: '' },
+      { keys: ['kaise', 'process', 'tareeqa', 'consultation', 'kaam', 'مشاورت', 'طریقہ'], q: 'How does a consultation work?', qUr: 'مشاورت کیسے ہوتی ہے؟', a: 'Fill the booking form (name, date of birth, question, package) — your message will go to WhatsApp. Baber Shaykh replies himself, on voice notes or call. No form or app to download.', aUr: 'بکنگ فارم بھریں (نام، تاریخِ پیدائش، سوال، پیکج) — آپ کا پیغام واٹس ایپ پر چلا جائے گا۔ بابر شیخ خود جواب دیتے ہیں: وائس نوٹس یا کال پر۔ کوئی فارم یا ایپ ڈاؤن لوڈ نہیں کرنی۔' },
+      { keys: ['payment', 'pay', 'easypaisa', 'jazzcash', 'nayapay', 'paisa', 'paise', 'ادائیگی', 'پیسے', 'ایزی پیسہ', 'جاز کیش'], q: 'How do I pay?', qUr: 'ادائیگی کیسے کروں؟', a: 'EasyPaisa / JazzCash / NayaPay — number 03331361696 (Babar Shaikh). After payment, share the screenshot on WhatsApp number 03305412777.', aUr: 'ایزی پیسہ / جاز کیش / نیا پے — نمبر 03331361696 (بابر شیخ)۔ ادائیگی کے بعد اسکرین شاٹ واٹس ایپ نمبر 03305412777 پر شیئر کر دیں۔' },
+      { keys: ['kab', 'time', 'der', 'delay', 'jawab', 'جواب', 'کب'], q: 'When will I get a reply?', qUr: 'جواب کب ملے گا؟', a: 'You get a reply within 24–48 hours. Silver/Gold are usually quick; Diamond/Platinum reports take up to 48 hours.', aUr: '24–48 گھنٹوں میں جواب مل جاتا ہے۔ سلور/گولڈ عام طور پر جلدی، ڈائمنڈ/پلاٹینم رپورٹ کے ساتھ 48 گھنٹے تک۔' },
+      { keys: ['private', 'privacy', 'secret', 'confidential', 'پرائیویٹ', 'راز'], q: 'Will my details stay private?', qUr: 'کیا میری تفصیل پرائیویٹ رہے گی؟', a: 'Yes, 100% private. Your name, date of birth and question are never shared with anyone.', aUr: 'جی، 100% پرائیویٹ۔ آپ کا نام، تاریخِ پیدائش اور سوال کسی سے شیئر نہیں کیے جاتے۔' },
+      { keys: ['guarantee', '100%', 'yakeen', 'pakka', 'گارنٹی'], q: 'Is there a 100% guarantee?', qUr: 'کیا 100% گارنٹی ہے؟', a: 'Anyone who promises a 100% guarantee is lying — only Allah changes destiny. Baber Shaykh only guides in the light of numbers.', aUr: '100% گارنٹی کہنے والے جھوٹ بولتے ہیں — تقدیر صرف اللہ بدلتا ہے۔ بابر شیخ صرف اعداد کی روشنی میں رہنمائی کرتے ہیں۔' },
+      { keys: ['shadi', 'marriage', 'rishta', 'match', 'شادی', 'رشتہ'], q: 'Want a marriage / rishta match?', qUr: 'شادی / رشتہ میچ کروانا ہے؟', a: 'Marriage packages: Basic Match Making Rs 3,500, Complete Rs 5,500 (most popular), Family / Multi-Rishta Rs 8,500. Details are in the Marriage Packages section — you can also select from the booking form.', aUr: 'شادی پیکجز: بیسک میچ میکنگ 3,500 روپے، کمپلیٹ 5,500 روپے (سب سے مقبول)، فیملی / ملٹی رشتہ 8,500 روپے۔ تفصیل شادی پیکجز سیکشن میں ہے — بکنگ فارم سے بھی منتخب کر سکتے ہیں۔' },
+      { keys: ['naam', 'name', 'spelling', 'نام'], q: 'Name correction / baby name?', qUr: 'نام کی درستی / بچے کا نام؟', a: 'Name packages: Personal Name Correction Rs 3,000, New Baby Lucky Name Rs 4,500 (most popular), Business / Brand Name Rs 7,000. Details are in the Name Packages section.', aUr: 'نام پیکجز: ذاتی نام کی درستی 3,000 روپے، نئے بچے کا لکی نام 4,500 روپے (سب سے مقبول)، بزنس / برانڈ نام 7,000 روپے۔ تفصیل نام پیکجز سیکشن میں ہے۔' },
+      { keys: ['mobile', 'number', 'sim', 'موبائل', 'نمبر'], q: 'Is my mobile number lucky?', qUr: 'موبائل نمبر لکی ہے؟', a: 'Mobile packages: Current Mobile Number Analysis Rs 3,000, New Lucky Number Selection Rs 4,500. You can also check yourself with the Lucky Mobile checker on this website.', aUr: 'موبائل پیکجز: موجودہ موبائل نمبر کا تجزیہ 3,000 روپے، نیا لکی نمبر کا انتخاب 4,500 روپے۔ ویب سائٹ پر لکی موبائل چیکر سے خود بھی چیک کر سکتے ہیں۔' },
+      { keys: ['contact', 'rabta', 'whatsapp', 'number', 'رابطہ', 'واٹس ایپ'], q: 'How do I contact?', qUr: 'رابطہ کیسے کروں؟', a: 'WhatsApp: 03305412777. Channel: whatsapp.com/channel/0029VatH2ph4IBhDlSVRMX1P — join for daily remedies and updates.', aUr: 'واٹس ایپ: 03305412777۔ چینل: whatsapp.com/channel/0029VatH2ph4IBhDlSVRMX1P — روزانہ وظائف اور اپڈیٹس کے لیے جوائن کریں۔' }
     ];
-    const FAQ_FALLBACK = 'Is sawal ka jawab yahan nahi hai. Barah-e-karam WhatsApp par poochein — Baber Shaykh khud jawab denge: ';
+    const FAQ_FALLBACK_EN = 'There is no answer to this question here. Please ask on WhatsApp — Baber Shaykh will reply himself: ';
+    const FAQ_FALLBACK_UR = 'اس سوال کا جواب یہاں نہیں ہے۔ براہِ کرم واٹس ایپ پر پوچھیں — بابر شیخ خود جواب دیں گے: ';
     function faqAddMsg(text, who) {
       const chat = document.getElementById('faqChat');
       const div = document.createElement('div');
       div.className = who === 'user'
         ? 'ml-auto max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-amber-500/90 text-slate-950 text-sm font-medium'
-        : 'mr-auto max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#040B16]/90 border border-amber-500/30 text-slate-200 text-sm';
+        : 'mr-auto max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#040B16]/90 border border-amber-500/30 text-slate-200 text-sm' + (currentLang === 'ur' ? ' urdu-font' : '');
       div.textContent = text;
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
@@ -2181,7 +2185,7 @@
       });
       if (!best) return null;
       if (best.dynamic === 'fee') return faqFeeAnswer();
-      return best.a;
+      return currentLang === 'ur' ? best.aUr : best.a;
     }
     function askFaq() {
       const input = document.getElementById('faqInput');
@@ -2193,14 +2197,14 @@
       if (ans) {
         faqAddMsg(ans, 'bot');
       } else {
-        faqAddMsg(FAQ_FALLBACK, 'bot');
+        faqAddMsg(currentLang === 'ur' ? FAQ_FALLBACK_UR : FAQ_FALLBACK_EN, 'bot');
         const chat = document.getElementById('faqChat');
         const link = document.createElement('a');
         link.href = 'https://wa.me/923305412777?text=' + encodeURIComponent('Assalam-o-Alaikum, mera sawal hai: ' + text);
         link.target = '_blank';
         link.rel = 'noopener';
         link.className = 'inline-block mt-1 mr-auto px-4 py-2 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold';
-        link.textContent = 'WhatsApp par Poochein: 03305412777';
+        link.textContent = currentLang === 'ur' ? 'واٹس ایپ پر پوچھیں: 03305412777' : 'Ask on WhatsApp: 03305412777';
         chat.appendChild(link);
         chat.scrollTop = chat.scrollHeight;
       }
@@ -2208,15 +2212,17 @@
     function initFaqBot() {
       const chat = document.getElementById('faqChat');
       if (!chat) return;
-      faqAddMsg('Assalam-o-Alaikum! Main FAQ Assistant hun. Fees, packages, payment, tareeqa — koi bhi aam sawal poochein. Neeche sawal dabayein ya likhein.', 'bot');
+      chat.innerHTML = '';
+      faqAddMsg(currentLang === 'ur' ? FAQ_GREET_UR : FAQ_GREET_EN, 'bot');
       const chips = document.getElementById('faqChips');
+      chips.innerHTML = '';
       FAQ_DATA.slice(0, 6).forEach(item => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'px-3 py-1.5 rounded-full border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-xs font-semibold transition';
-        b.textContent = item.q;
+        b.className = 'px-3 py-1.5 rounded-full border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-xs font-semibold transition' + (currentLang === 'ur' ? ' urdu-font' : '');
+        b.textContent = currentLang === 'ur' ? item.qUr : item.q;
         b.onclick = function() {
-          document.getElementById('faqInput').value = item.q;
+          document.getElementById('faqInput').value = currentLang === 'ur' ? item.qUr : item.q;
           askFaq();
         };
         chips.appendChild(b);
