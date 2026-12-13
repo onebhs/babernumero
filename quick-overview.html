@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Quick Overview Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 480px at 50% -120px, rgba(245,197,66,.14), transparent 65%),
+      radial-gradient(700px 500px at 90% 110%, rgba(37,74,140,.35), transparent 65%),
+      #0a1628;
+    color: #f4ecd8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 16px 20px;
+  }
+  h1 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(26px, 6.5vw, 40px);
+    letter-spacing: .04em;
+    color: #f5c542;
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+  .sub {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #c9d4e8;
+    margin: 0 0 22px;
+  }
+  .panel {
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(245,197,66,.35);
+    border-radius: 18px;
+    padding: 18px 16px 16px;
+    margin-bottom: 18px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .field { display: block; text-align: center; }
+  .field .lab {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #f5c542;
+    margin-bottom: 6px;
+  }
+  .dropdowns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.2fr;
+    gap: 10px;
+  }
+  @media (max-width: 420px) {
+    .dropdowns { gap: 7px; }
+  }
+  .dropdowns select {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 10px 30px 10px 8px;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    text-align-last: center;
+    color: #fff;
+    background-color: #10223f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f5c542' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    border: 1px solid rgba(245,197,66,.55);
+    border-radius: 12px;
+    color-scheme: dark;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .dropdowns select:focus {
+    border-color: #f5c542;
+    box-shadow: 0 0 0 3px rgba(245,197,66,.25);
+  }
+  .dropdowns select.placeholder { color: #93a5c4; }
+  .name-input {
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 14px;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background: #10223f;
+    border: 1px solid rgba(245,197,66,.55);
+    border-radius: 12px;
+    outline: none;
+  }
+  .name-input::placeholder { color: #93a5c4; font-weight: 600; }
+  .name-input:focus {
+    border-color: #f5c542;
+    box-shadow: 0 0 0 3px rgba(245,197,66,.25);
+  }
+  .gender {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .gender button {
+    min-height: 52px;
+    padding: 6px 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #c9d4e8;
+    background: #10223f;
+    border: 1px solid rgba(201,212,232,.35);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .gender button[aria-pressed="true"] {
+    color: #0a1628;
+    background: #f5c542;
+    border-color: #f5c542;
+  }
+  .age-line {
+    display: none;
+    margin: 0 0 14px;
+    font-size: clamp(17px, 4.6vw, 21px);
+    font-weight: 700;
+    line-height: 1.5;
+    color: #ffffff;
+  }
+  .age-line.show { display: block; }
+  .age-line .period { color: #f5c542; }
+  .row3, .row4 {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .row3 { grid-template-columns: repeat(3, 1fr); }
+  .row4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 420px) {
+    .row3, .row4 { gap: 7px; }
+  }
+  .box {
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    border: 1px solid rgba(245,197,66,.45);
+    border-radius: 16px;
+    padding: 14px 4px 12px;
+    min-width: 0;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .box .name {
+    font-size: clamp(10.5px, 2.9vw, 14px);
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #f5c542;
+    line-height: 1.35;
+    min-height: 2.7em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .row3 .box .name { min-height: 1.35em; }
+  .box .num {
+    font-family: "Cinzel", serif;
+    font-size: clamp(44px, 13vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+  }
+  .row4 .num { font-size: clamp(36px, 10.5vw, 60px); }
+  .box.anti {
+    border-color: #ff5a5a;
+    background: linear-gradient(180deg, rgba(255,60,60,.22), rgba(255,60,60,.07));
+    box-shadow: 0 0 0 1px rgba(255,90,90,.55), 0 6px 22px rgba(255,60,60,.18);
+  }
+  .box.anti .num { color: #ffb3b3; }
+  .box.anti .name { color: #ff9d9d; }
+  .box.empty .num { color: rgba(201,212,232,.35); }
+  .box .subnum {
+    min-height: 2.7em;
+    margin-top: 2px;
+    font-size: clamp(13px, 3.6vw, 16px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #c9d4e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .box .subnum .warn { color: #ff9d9d; }
+  .box .subnum.anti-sub { color: #ffb3b3; }
+  .py-note {
+    margin: 2px 0 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #93a5c4;
+  }
+  .name-result {
+    display: none;
+    border-radius: 16px;
+    padding: 12px 10px;
+    margin-top: 4px;
+    font-size: clamp(16px, 4.4vw, 19px);
+    font-weight: 700;
+    line-height: 1.55;
+    background: rgba(245,197,66,.08);
+    border: 1px solid rgba(245,197,66,.45);
+    color: #ffffff;
+  }
+  .name-result.show { display: block; }
+  .name-result.anti {
+    background: rgba(255,60,60,.12);
+    border-color: rgba(255,90,90,.6);
+  }
+  .name-result p { margin: 0; }
+  .name-result .warn { color: #ff9d9d; }
+  .name-result .supply { color: #c9f2da; }
+  .name-result .supply-anti { color: #ffb3b3; }
+  .missing-line {
+    display: none;
+    max-width: 420px;
+    margin: 14px auto 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #ffffff;
+  }
+  .missing-line.show { display: block; }
+  .missing-line .missing-label { color: #f5c542; }
+  .missing-line .missing-anti { color: #ff9d9d; }
+
+  /* Lo Shu grid */
+  .loshu {
+    margin-top: 20px;
+  }
+  .loshu h2 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(20px, 5vw, 26px);
+    letter-spacing: .05em;
+    color: #f5c542;
+    margin: 0 0 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border: 1px solid rgba(245,197,66,.5);
+    border-radius: 14px;
+    padding: 8px 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .cell.filled {
+    border-color: rgba(245,197,66,.85);
+    background: linear-gradient(180deg, rgba(245,197,66,.12), rgba(245,197,66,.03));
+  }
+  .cell .corner {
+    position: absolute;
+    top: 5px;
+    left: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(201,212,232,.45);
+  }
+  .cell-nums {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 9vw, 46px);
+    line-height: 1.15;
+    letter-spacing: .04em;
+    word-break: break-all;
+    max-width: 100%;
+  }
+  .cell-nums.long { font-size: clamp(22px, 6.5vw, 34px); }
+  .cell-nums .gold { color: #f5c542; }
+  .cell-nums .lucky-c { color: #4ade80; }
+  .cell-nums .pyear-c { color: #38bdf8; }
+  .cell-nums .faint { color: rgba(147,165,196,.32); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #c9d4e8;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .legend .dot-gold { background: #f5c542; }
+  .legend .dot-green { background: #4ade80; }
+  .legend .dot-blue { background: #38bdf8; }
+
+  .planes {
+    display: none;
+    max-width: 420px;
+    margin: 16px auto 0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 17px;
+    line-height: 1.7;
+    background: rgba(64,199,120,.10);
+    border: 1px solid rgba(64,199,120,.5);
+    color: #c9f2da;
+  }
+  .planes.show { display: block; }
+  .planes.none {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(201,212,232,.35);
+    color: #c9d4e8;
+  }
+  .planes p { margin: 0; }
+
+
+  .traits {
+    display: none;
+    max-width: 560px;
+    margin: 18px auto 0;
+    text-align: left;
+    border-radius: 16px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(245,197,66,.45);
+  }
+  .traits.show { display: block; }
+  .traits h2 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(18px, 4.6vw, 23px);
+    letter-spacing: .05em;
+    color: #f5c542;
+    margin: 0 0 10px;
+    text-align: center;
+  }
+  .traits p {
+    margin: 0 0 10px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #f4ecd8;
+    direction: rtl;
+    text-align: right;
+  }
+  .traits p:last-child { margin-bottom: 0; }
+  .traits .t-label { font-weight: 700; color: #f5c542; }
+  .warnings {
+    border-radius: 16px;
+    padding: 12px 10px;
+    margin-top: 16px;
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    display: none;
+  }
+  .warnings.show { display: block; }
+  .warnings.bad {
+    background: rgba(255,60,60,.12);
+    border: 1px solid rgba(255,90,90,.6);
+    color: #ffd9d9;
+  }
+  .warnings.good {
+    background: rgba(64,199,120,.12);
+    border: 1px solid rgba(64,199,120,.55);
+    color: #c9f2da;
+  }
+  .warnings p { margin: 0; }
+  .hint {
+    color: #93a5c4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 16px 0 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .copy {
+    min-height: 48px;
+    padding: 8px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a1628;
+    background: #f5c542;
+    border: 1px solid #f5c542;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .copy:disabled { opacity: .45; cursor: not-allowed; }
+  .clear {
+    min-height: 48px;
+    padding: 8px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f5c542;
+    background: transparent;
+    border: 1px solid rgba(245,197,66,.6);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .clear:active { background: rgba(245,197,66,.15); }
+  footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245,197,66,.25);
+    font-family: "Cinzel", serif;
+    font-size: 16px;
+    letter-spacing: .06em;
+    color: #f5c542;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .box { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quick Overview</h1>
+  <p class="sub">Enter the date of birth — instant overview</p>
+
+  <section class="panel" aria-label="Inputs">
+    <div class="fields">
+      <div class="field">
+        <span class="lab" id="dob-label">Date of Birth</span>
+        <div class="dropdowns" role="group" aria-labelledby="dob-label">
+          <select id="dob-day" aria-label="Birth day"></select>
+          <select id="dob-month" aria-label="Birth month"></select>
+          <select id="dob-year" aria-label="Birth year"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lab" for="name-input">Name (optional)</label>
+        <input class="name-input" id="name-input" type="text" placeholder="Client name" autocomplete="off" />
+      </div>
+      <div class="field">
+        <span class="lab" id="today-label">Today</span>
+        <div class="dropdowns" role="group" aria-labelledby="today-label">
+          <select id="today-day" aria-label="Today day"></select>
+          <select id="today-month" aria-label="Today month"></select>
+          <select id="today-year" aria-label="Today year"></select>
+        </div>
+      </div>
+    </div>
+    <div class="gender" role="group" aria-label="Gender">
+      <button type="button" id="male" aria-pressed="true">Male</button>
+      <button type="button" id="female" aria-pressed="false">Female</button>
+    </div>
+  </section>
+
+  <section aria-label="Results">
+    <p class="age-line" id="age-line" aria-live="polite"></p>
+    <div class="row3">
+      <div class="box empty" id="box-driver">
+        <div class="name">Driver</div>
+        <div class="num" id="driver">–</div>
+        <div class="subnum" id="driver-compound"></div>
+      </div>
+      <div class="box empty" id="box-conductor">
+        <div class="name">Conductor</div>
+        <div class="num" id="conductor">–</div>
+        <div class="subnum" id="conductor-compound"></div>
+      </div>
+      <div class="box empty" id="box-lucky">
+        <div class="name">Lucky</div>
+        <div class="num" id="lucky">–</div>
+        <div class="subnum" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="row4">
+      <div class="box empty" id="box-universalYear">
+        <div class="name">Universal Year</div>
+        <div class="num" id="universalYear">–</div>
+        <div class="subnum" aria-hidden="true"></div>
+      </div>
+      <div class="box empty" id="box-personalYear">
+        <div class="name">Personal Year</div>
+        <div class="num" id="personalYear">–</div>
+        <div class="subnum" id="next-personal-year"></div>
+      </div>
+      <div class="box empty" id="box-personalMonth">
+        <div class="name">Personal Month</div>
+        <div class="num" id="personalMonth">–</div>
+        <div class="subnum" aria-hidden="true"></div>
+      </div>
+      <div class="box empty" id="box-personalDay">
+        <div class="name">Personal Day</div>
+        <div class="num" id="personalDay">–</div>
+        <div class="subnum" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="name-result" id="name-result" aria-live="polite"></div>
+  </section>
+
+  <section class="loshu" aria-label="Lo Shu grid">
+    <h2>Lo Shu Grid</h2>
+    <div class="grid" id="grid"></div>
+    <div class="legend" aria-label="Grid colour legend">
+      <span><i class="dot-gold"></i>DOB / Driver / Conductor</span>
+      <span><i class="dot-green"></i>Lucky</span>
+      <span><i class="dot-blue"></i>Personal Year</span>
+    </div>
+    <div class="missing-line" id="missing-line" aria-live="polite"></div>
+    <div class="planes" id="planes" aria-live="polite"></div>
+  </section>
+
+  <div class="warnings" id="warnings" aria-live="polite"></div>
+  <section class="traits" id="traits" aria-label="Personality overview" aria-live="polite"></section>
+  <p class="hint" id="hint">Select the date of birth above</p>
+
+  <div class="actions">
+    <button type="button" class="copy" id="copy" disabled>Copy Result</button>
+    <button type="button" class="clear" id="clear">Clear</button>
+  </div>
+
+  <footer>Baber Shaykh Numerologist</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var ANTI = {
+    1: [8],
+    2: [4, 6, 8, 9],
+    3: [6],
+    4: [9, 2],
+    5: [3],
+    6: [3, 9],
+    7: [9],
+    8: [1, 2, 9],
+    9: [2, 4, 6]
+  };
+
+  var LABELS = {
+    conductor: "C",
+    lucky: "Lucky",
+    universalYear: "U.Y",
+    personalYear: "P.Y",
+    nextPersonalYear: "N.P.Y",
+    personalMonth: "P.M",
+    personalDay: "P.D"
+  };
+
+  var WARNING_COMPOUNDS = [11, 12, 16, 18, 22, 26, 28, 29, 35, 43, 44, 52];
+
+  // Chaldean letter values (no letter equals 9).
+  var CHALDEAN = {
+    A: 1, I: 1, J: 1, Q: 1, Y: 1,
+    B: 2, K: 2, R: 2,
+    C: 3, G: 3, L: 3, S: 3,
+    D: 4, M: 4, T: 4,
+    E: 5, H: 5, N: 5, X: 5,
+    U: 6, V: 6, W: 6,
+    O: 7, Z: 7,
+    F: 8, P: 8
+  };
+
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  // Lo Shu layout, row by row.
+  var GRID_ORDER = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+
+  var PLANES = [
+    { name: "Mental Plane", cells: [4, 9, 2] },
+    { name: "Emotional Plane", cells: [3, 5, 7] },
+    { name: "Practical Plane", cells: [8, 1, 6] },
+    { name: "Thought Plane", cells: [4, 3, 8] },
+    { name: "Will Plane", cells: [9, 5, 1] },
+    { name: "Action Plane", cells: [2, 7, 6] },
+    { name: "Success Plane", cells: [4, 5, 6] },
+    { name: "Property Plane", cells: [2, 5, 8] }
+  ];
+
+
+
+  // Short personality traits per number (planet based), Urdu.
+  var TRAITS = {
+    1: "سورج — لیڈر، خودمختار، عزت اور مقام چاہتا ہے۔ ارادہ مضبوط، کسی کے نیچے کام پسند نہیں۔",
+    2: "چاند — نرم دل، جذباتی، حساس، خیالوں میں رہنے والا۔ موڈ جلدی بدلتا ہے، ذہنی سکون سب سے بڑی دولت ہے۔",
+    3: "مشتری — سمجھدار، نظم و ضبط والا، علم اور عزت والا۔ ترتیب، سکھانا اور مشورہ دینا پسند ہے۔",
+    4: "راہو — اچانک تبدیلیاں، الگ سوچ، بے چین ذہن۔ زندگی میں اتار چڑھاؤ زیادہ آتے ہیں۔",
+    5: "عطارد — تیز ذہن، بات چیت میں ماہر، کاروباری سمجھ، ہر حال میں ڈھل جانے والا۔ تبدیلی اور سفر پسند ہے۔",
+    6: "زہرہ — محبت کرنے والا، گھر خاندان والا، آرام اور خوبصورتی پسند۔ شخصیت پرکشش، گھر کی ذمہ داری نبھانے والا۔",
+    7: "کیتو — روحانی، گہری سوچ والا، اندر کی آواز تیز۔ تحقیق کا ذہن، اکثر خود کو دوسروں سے الگ محسوس کرتا ہے۔",
+    8: "زحل — محنتی، صبر والا، سنجیدہ، انصاف پسند۔ کامیابی دیر سے ملتی ہے مگر پکی ہوتی ہے۔",
+    9: "مریخ — توانائی والا، بہادر، لڑنے والا، جلدی غصہ آتا ہے۔ پہلے عمل، سوچ بعد میں۔ پیدائشی کمانڈر ہے۔"
+  };
+
+  var PY_THEME = {
+    1: "نئی شروعات کا سال، مستقبل کے بیج بونے کا وقت",
+    2: "صبر اور رشتوں کا سال، زبردستی نہ کریں",
+    3: "ترقی، اظہار اور سماجی زندگی کا سال، مواقع کھلیں گے",
+    4: "محنت، نظم و ضبط، صحت اور بنیاد مضبوط کرنے کا سال",
+    5: "تبدیلی، سفر، آزادی اور اچانک موڑ کا سال",
+    6: "گھر، خاندان، ذمہ داری اور شادی کے معاملات کا سال",
+    7: "آرام، روحانیت اور اندرونی سکون کا سال، بڑے رسک سے بچیں",
+    8: "پیسہ، کیریئر اور طاقت کا سال، پچھلی محنت کا پھل ملے گا",
+    9: "تکمیل اور اختتام کا سال، پرانا چھوڑ کر نئے دور کی تیاری کریں"
+  };
+
+  function comboText(driver, conductor) {
+    if (driver === conductor) {
+      return "Driver اور Conductor ایک ہی ہیں (" + driver + ") — ایک مضبوط اور مرکوز مزاج، ساری زندگی ایک ہی توانائی چلتی ہے۔";
+    }
+    return "باہر کا مزاج (Driver " + driver + ") اور اندر کی تقدیر (Conductor " + conductor +
+      ") — لوگ پہلے Driver دیکھتے ہیں، مگر زندگی کی اصل سمت Conductor سے آتی ہے، خاص طور پر 36 سال کے بعد۔";
+  }
+
+
+  var PLANE_TRAITS = {
+    "Mental Plane": "ذہنی طاقت مضبوط — یادداشت اچھی، منصوبہ بندی اور سوچ سمجھ کر فیصلہ کرتا ہے۔",
+    "Emotional Plane": "جذبات میں توازن — دل کی بات سمجھتا ہے، رشتے نبھانا آتا ہے۔",
+    "Practical Plane": "عملی زندگی مضبوط — کام، پیسہ اور گھر سنبھالنے کی صلاحیت اچھی ہے۔",
+    "Thought Plane": "گہری اور ترتیب وار سوچ — ہر بات کو تول کر فیصلہ کرتا ہے۔",
+    "Will Plane": "ارادے کی طاقت — ہمت، خود اعتمادی، جو ٹھان لے وہ کر کے دکھاتا ہے۔",
+    "Action Plane": "عمل کی طاقت — صرف سوچتا نہیں، کام کر کے دکھاتا ہے۔",
+    "Success Plane": "کامیابی کا راستہ کھلا — محنت کا پھل ملنے کے امکانات مضبوط ہیں۔",
+    "Property Plane": "جائیداد اور دولت جمع کرنے کی صلاحیت — زمین، گھر اور بچت کی طرف رجحان۔"
+  };
+
+  var REPEAT_KEYWORD = {
+    1: "خود اعتمادی اور قیادت",
+    2: "حساسیت اور ذہنی سکون کی تلاش",
+    3: "علم، نظم و ضبط اور عزت",
+    4: "محنت، ترتیب اور اچانک تبدیلیاں",
+    5: "توازن، بات چیت اور کاروباری سمجھ",
+    6: "گھر، خاندان اور ذمہ داری",
+    7: "روحانیت، تحقیق اور اندر کی آواز",
+    8: "صبر، محنت اور انصاف",
+    9: "توانائی، ہمت اور عمل"
+  };
+
+  function repeatText(digit, count) {
+    var strength = count === 2 ? "مضبوط ہے" :
+      count === 3 ? "بہت مضبوط ہے، کبھی زیادتی بھی ہو سکتی ہے" :
+      "حد سے زیادہ ہے، توازن کی ضرورت ہے";
+    return "عدد " + digit + " " + count + " بار آیا ہے — " +
+      REPEAT_KEYWORD[digit] + " کی خوبی " + strength + "۔";
+  }
+
+  var gender = "male";
+  var dobDay = document.getElementById("dob-day");
+  var dobMonth = document.getElementById("dob-month");
+  var dobYear = document.getElementById("dob-year");
+  var todayDay = document.getElementById("today-day");
+  var todayMonth = document.getElementById("today-month");
+  var todayYear = document.getElementById("today-year");
+  var allSelects = [dobDay, dobMonth, dobYear, todayDay, todayMonth, todayYear];
+  var maleBtn = document.getElementById("male");
+  var femaleBtn = document.getElementById("female");
+  var ageLineEl = document.getElementById("age-line");
+  var warningsEl = document.getElementById("warnings");
+  var hintEl = document.getElementById("hint");
+  var planesEl = document.getElementById("planes");
+  var nameInput = document.getElementById("name-input");
+  var nameResultEl = document.getElementById("name-result");
+  var missingEl = document.getElementById("missing-line");
+  var copyBtn = document.getElementById("copy");
+  var traitsEl = document.getElementById("traits");
+  var cellEls = {};
+  var lastSummary = "";
+  var copyTimer = null;
+
+  function root(n) {
+    n = Math.abs(Math.floor(n));
+    while (n > 9) {
+      var s = 0;
+      while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
+      n = s;
+    }
+    return n;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function isWarningCompound(compound) {
+    return WARNING_COMPOUNDS.indexOf(compound) !== -1;
+  }
+
+  function compoundText(compound, single) {
+    return compound === single ? String(single) : compound + " \u2192 " + single;
+  }
+
+  function renderCompound(elId, compound, single) {
+    var el = document.getElementById(elId);
+    el.innerHTML = "";
+    var main = document.createElement("span");
+    if (isWarningCompound(compound)) main.className = "warn";
+    main.textContent = compoundText(compound, single);
+    el.appendChild(main);
+    if (isWarningCompound(compound)) {
+      var warn = document.createElement("span");
+      warn.className = "warn";
+      warn.textContent = "\u26a0\ufe0f Warning";
+      el.appendChild(warn);
+    }
+  }
+
+  // Chaldean name total; null when no letters are entered.
+  function computeName() {
+    var text = nameInput.value.trim();
+    var letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+    if (!letters) return null;
+    var total = 0;
+    for (var i = 0; i < letters.length; i++) total += CHALDEAN[letters.charAt(i)];
+    return { text: text, total: total, single: root(total) };
+  }
+
+  function renderName(info, supplyText, supplyAnti, isAnti) {
+    nameResultEl.innerHTML = "";
+    if (!info) {
+      nameResultEl.className = "name-result";
+      return;
+    }
+    nameResultEl.className = "name-result show" + (isAnti ? " anti" : "");
+    var line = document.createElement("p");
+    line.appendChild(document.createTextNode("Name: "));
+    var nameCompound = document.createElement("span");
+    if (isWarningCompound(info.total)) nameCompound.className = "warn";
+    nameCompound.textContent = compoundText(info.total, info.single);
+    line.appendChild(nameCompound);
+    if (isWarningCompound(info.total)) {
+      var warn = document.createElement("span");
+      warn.className = "warn";
+      warn.textContent = " \u26a0\ufe0f Warning";
+      line.appendChild(warn);
+    }
+    nameResultEl.appendChild(line);
+    if (supplyText) {
+      var supply = document.createElement("p");
+      supply.className = supplyAnti ? "supply-anti" : "supply";
+      supply.textContent = supplyText;
+      nameResultEl.appendChild(supply);
+    }
+  }
+
+  function addOption(select, value, text) {
+    var opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = text;
+    select.appendChild(opt);
+  }
+
+  function fillDropdowns(dayEl, monthEl, yearEl, withPlaceholder) {
+    if (withPlaceholder) {
+      addOption(dayEl, "", "Day");
+      addOption(monthEl, "", "Month");
+      addOption(yearEl, "", "Year");
+    }
+    for (var d = 1; d <= 31; d++) addOption(dayEl, d, d);
+    for (var m = 1; m <= 12; m++) addOption(monthEl, m, MONTHS[m - 1]);
+    for (var y = 2030; y >= 1930; y--) addOption(yearEl, y, y);
+  }
+
+  function buildGrid() {
+    var grid = document.getElementById("grid");
+    GRID_ORDER.forEach(function (digit) {
+      var cell = document.createElement("div");
+      cell.className = "cell";
+      cell.setAttribute("aria-label", "Cell " + digit);
+
+      var corner = document.createElement("span");
+      corner.className = "corner";
+      corner.textContent = String(digit);
+      cell.appendChild(corner);
+
+      var nums = document.createElement("div");
+      nums.className = "cell-nums";
+      cell.appendChild(nums);
+
+      grid.appendChild(cell);
+      cellEls[digit] = { cell: cell, nums: nums };
+    });
+  }
+
+  // counts: { digit: { gold: n, lucky: n, pyear: n } } or null for empty chart.
+  function renderGrid(counts) {
+    GRID_ORDER.forEach(function (digit) {
+      var entry = cellEls[digit];
+      var c = counts ? counts[digit] : null;
+      var total = c ? c.gold + c.lucky + c.pyear : 0;
+      entry.cell.classList.toggle("filled", total > 0);
+      entry.nums.className = "cell-nums" + (total > 4 ? " long" : "");
+      entry.nums.innerHTML = "";
+      if (!total) {
+        var faint = document.createElement("span");
+        faint.className = "faint";
+        faint.textContent = String(digit);
+        entry.nums.appendChild(faint);
+        return;
+      }
+      [["gold", "gold"], ["lucky", "lucky-c"], ["pyear", "pyear-c"]].forEach(function (pair) {
+        if (!c[pair[0]]) return;
+        var span = document.createElement("span");
+        span.className = pair[1];
+        var text = "";
+        for (var i = 0; i < c[pair[0]]; i++) text += String(digit);
+        span.textContent = text;
+        entry.nums.appendChild(span);
+      });
+    });
+  }
+
+  // Returns {y,m,d}, null if incomplete, or "invalid" for e.g. 31 Feb.
+  function readDate(dayEl, monthEl, yearEl) {
+    if (!dayEl.value || !monthEl.value || !yearEl.value) return null;
+    var d = parseInt(dayEl.value, 10);
+    var m = parseInt(monthEl.value, 10);
+    var y = parseInt(yearEl.value, 10);
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return "invalid";
+    return { y: y, m: m, d: d };
+  }
+
+  function refreshPlaceholderStyles() {
+    allSelects.forEach(function (el) {
+      el.classList.toggle("placeholder", !el.value);
+    });
+  }
+
+  function setTodayToDevice() {
+    var now = new Date();
+    todayDay.value = String(now.getDate());
+    todayMonth.value = String(now.getMonth() + 1);
+    todayYear.value = String(now.getFullYear());
+  }
+
+  function setBox(key, value, isAnti) {
+    var numEl = document.getElementById(key);
+    var boxEl = document.getElementById("box-" + key);
+    numEl.textContent = value === null ? "–" : String(value);
+    boxEl.classList.toggle("empty", value === null);
+    boxEl.classList.toggle("anti", !!isAnti);
+  }
+
+  function clearResults() {
+    ["driver", "conductor", "lucky", "universalYear", "personalYear", "personalMonth", "personalDay"]
+      .forEach(function (k) { setBox(k, null, false); });
+    ageLineEl.className = "age-line";
+    ageLineEl.innerHTML = "";
+    warningsEl.className = "warnings";
+    warningsEl.innerHTML = "";
+    planesEl.className = "planes";
+    planesEl.innerHTML = "";
+    traitsEl.className = "traits";
+    traitsEl.innerHTML = "";
+    document.getElementById("driver-compound").innerHTML = "";
+    document.getElementById("conductor-compound").innerHTML = "";
+    var nextEl = document.getElementById("next-personal-year");
+    nextEl.innerHTML = "";
+    nextEl.className = "subnum";
+    missingEl.className = "missing-line";
+    missingEl.innerHTML = "";
+    renderName(computeName(), null, false, false);
+    lastSummary = "";
+    copyBtn.disabled = true;
+    copyBtn.textContent = "Copy Result";
+    renderGrid(null);
+    hintEl.style.display = "";
+  }
+
+  function calculate() {
+    refreshPlaceholderStyles();
+    var dob = readDate(dobDay, dobMonth, dobYear);
+    var today = readDate(todayDay, todayMonth, todayYear);
+    if (dob === "invalid" || today === "invalid") {
+      clearResults();
+      hintEl.textContent = "That date is not valid — check the day, month and year";
+      return;
+    }
+    if (!dob || !today) {
+      clearResults();
+      hintEl.textContent = "Select the date of birth above";
+      return;
+    }
+    hintEl.style.display = "none";
+
+    var driver = root(dob.d);
+
+    var digitSum = 0;
+    // Sum every digit of the full DOB (leading zeros add nothing).
+    var padded = pad(dob.d) + pad(dob.m) + String(dob.y);
+    for (var i = 0; i < padded.length; i++) digitSum += parseInt(padded.charAt(i), 10);
+    var conductor = root(digitSum);
+
+    var age = today.y - dob.y;
+    if (today.m < dob.m || (today.m === dob.m && today.d < dob.d)) age--;
+    var period = age <= 35 ? "Driver Period: " + driver : "Conductor Period: " + conductor;
+    ageLineEl.className = "age-line show";
+    ageLineEl.innerHTML = "Age: " + age + " years &nbsp;•&nbsp; <span class=\"period\">" + period + "</span>";
+
+    var yearRoot = root(dob.y);
+    var lucky = gender === "male" ? root(11 - yearRoot) : root(4 + yearRoot);
+
+    // Universal Year follows the calendar year (changes 1 January).
+    // Personal Year follows the Chinese year (changes at Lichun, 4 February):
+    // before 4 Feb the previous year is still running.
+    var effectiveYear = (today.m > 2 || (today.m === 2 && today.d >= 4))
+      ? today.y : today.y - 1;
+    var universalYear = root(today.y);
+    var personalYear = root(root(dob.d) + root(dob.m) + root(effectiveYear));
+    var nextPersonalYear = root(root(dob.d) + root(dob.m) + root(effectiveYear + 1));
+    var personalMonth = root(personalYear + today.m);
+    var personalDay = root(personalMonth + today.d);
+
+    var values = {
+      conductor: conductor,
+      lucky: lucky,
+      universalYear: universalYear,
+      personalYear: personalYear,
+      nextPersonalYear: nextPersonalYear,
+      personalMonth: personalMonth,
+      personalDay: personalDay
+    };
+
+    var warnings = [];
+    var antiFlags = {};
+    Object.keys(values).forEach(function (key) {
+      var v = values[key];
+      var sources = [];
+      if (ANTI[driver].indexOf(v) !== -1) sources.push("D");
+      if (key !== "conductor" && ANTI[conductor].indexOf(v) !== -1) sources.push("C");
+      antiFlags[key] = sources.length > 0;
+      if (sources.length) {
+        warnings.push(LABELS[key] + " " + v + " (" + sources.join(", ") + ")");
+      }
+    });
+
+    setBox("driver", driver, false);
+    ["conductor", "lucky", "universalYear", "personalYear", "personalMonth", "personalDay"]
+      .forEach(function (key) { setBox(key, values[key], antiFlags[key]); });
+    renderCompound("driver-compound", dob.d, driver);
+    renderCompound("conductor-compound", digitSum, conductor);
+    var nextPyEl = document.getElementById("next-personal-year");
+    nextPyEl.innerHTML = "";
+    nextPyEl.className = "subnum" + (antiFlags.nextPersonalYear ? " anti-sub" : "");
+    var nextLabel = document.createElement("span");
+    nextLabel.textContent = "Next P.Y";
+    var nextValue = document.createElement("span");
+    nextValue.textContent = "(" + (effectiveYear + 1) + "): " + nextPersonalYear;
+    nextPyEl.appendChild(nextLabel);
+    nextPyEl.appendChild(nextValue);
+
+    // Lo Shu grid: DOB digits (non-zero, repeats kept) + Driver + Conductor
+    // in gold, Lucky in green, Personal Year in blue.
+    var counts = {};
+    for (var d = 1; d <= 9; d++) counts[d] = { gold: 0, lucky: 0, pyear: 0 };
+    for (var j = 0; j < padded.length; j++) {
+      var digit = parseInt(padded.charAt(j), 10);
+      if (digit !== 0) counts[digit].gold++;
+    }
+    counts[driver].gold++;
+    counts[conductor].gold++;
+    counts[lucky].lucky++;
+    counts[personalYear].pyear++;
+    renderGrid(counts);
+
+    // Complete planes only, checked against every number in the grid.
+    var present = {};
+    for (var p = 1; p <= 9; p++) {
+      present[p] = counts[p].gold + counts[p].lucky + counts[p].pyear > 0;
+    }
+    var complete = PLANES.filter(function (plane) {
+      return plane.cells.every(function (cell) { return present[cell]; });
+    });
+    if (complete.length) {
+      planesEl.className = "planes show";
+      planesEl.innerHTML = complete.map(function (plane) {
+        return "<p>✅ " + plane.name + " (" + plane.cells.join("-") + ") complete</p>";
+      }).join("");
+    } else {
+      planesEl.className = "planes show none";
+      planesEl.innerHTML = "<p>No plane complete</p>";
+    }
+
+    // Missing numbers: 1-9 absent from the grid. Anti ones must not be supplied.
+    var missing = [];
+    for (var mn = 1; mn <= 9; mn++) if (!present[mn]) missing.push(mn);
+    function missingIsAnti(n) {
+      return ANTI[driver].indexOf(n) !== -1 || ANTI[conductor].indexOf(n) !== -1;
+    }
+    missingEl.className = "missing-line show";
+    missingEl.innerHTML = "";
+    var missingLabel = document.createElement("span");
+    missingLabel.className = "missing-label";
+    missingLabel.textContent = "Missing: ";
+    missingEl.appendChild(missingLabel);
+    if (!missing.length) {
+      missingEl.appendChild(document.createTextNode("none"));
+    } else {
+      missing.forEach(function (n, idx) {
+        if (idx) missingEl.appendChild(document.createTextNode("  "));
+        var span = document.createElement("span");
+        if (missingIsAnti(n)) {
+          span.className = "missing-anti";
+          span.textContent = "\u26a0\ufe0f" + n;
+        } else {
+          span.textContent = String(n);
+        }
+        missingEl.appendChild(span);
+      });
+    }
+
+    // Name number: anti check + grid-supply check.
+    var nameInfo = computeName();
+    var nameSupplyText = null;
+    var nameSupplyAnti = false;
+    var nameIsAnti = false;
+    if (nameInfo) {
+      var nameSources = [];
+      if (ANTI[driver].indexOf(nameInfo.single) !== -1) nameSources.push("D");
+      if (ANTI[conductor].indexOf(nameInfo.single) !== -1) nameSources.push("C");
+      nameIsAnti = nameSources.length > 0;
+      if (nameIsAnti) {
+        warnings.push("Name " + nameInfo.single + " (" + nameSources.join(", ") + ")");
+      }
+      if (missing.indexOf(nameInfo.single) !== -1) {
+        if (nameIsAnti) {
+          nameSupplyAnti = true;
+          nameSupplyText = "\u26a0\ufe0f Name supplies missing " + nameInfo.single +
+            " but it is anti \u2014 do not use";
+        } else {
+          nameSupplyText = "Name supplies missing " + nameInfo.single;
+        }
+      }
+    }
+    renderName(nameInfo, nameSupplyText, nameSupplyAnti, nameIsAnti);
+
+    // Personality overview (traits).
+    var traitLines = [
+      ["Driver " + driver, TRAITS[driver]],
+      ["Conductor " + conductor, TRAITS[conductor]],
+      ["Combination", comboText(driver, conductor)],
+      ["Lucky " + lucky, TRAITS[lucky]],
+      ["Personal Year " + personalYear, "اس سال: " + PY_THEME[personalYear] + "۔"]
+    ];
+    complete.forEach(function (plane) {
+      traitLines.push([plane.name + " (" + plane.cells.join("-") + ")",
+        PLANE_TRAITS[plane.name]]);
+    });
+    for (var rd = 1; rd <= 9; rd++) {
+      var repeatCount = counts[rd].gold + counts[rd].lucky + counts[rd].pyear;
+      if (repeatCount >= 2) {
+        traitLines.push(["Repeat " + rd, repeatText(rd, repeatCount)]);
+      }
+    }
+    if (nameInfo) {
+      traitLines.push(["Name " + nameInfo.single, TRAITS[nameInfo.single]]);
+    }
+
+    // Plain-text summary for the Copy button.
+    function compoundSummary(label, single, compound) {
+      var text = label + ": " + single;
+      if (compound !== single) text += " (" + compoundText(compound, single) + ")";
+      if (isWarningCompound(compound)) text += " \u26a0\ufe0f Warning";
+      return text;
+    }
+    var summaryLines = [
+      "Quick Overview",
+      "DOB: " + pad(dob.d) + " " + MONTHS[dob.m - 1] + " " + dob.y,
+      "Age: " + age + " years \u2022 " + period,
+      compoundSummary("Driver", driver, dob.d),
+      compoundSummary("Conductor", conductor, digitSum),
+      "Lucky: " + lucky,
+      "Universal Year: " + universalYear,
+      "Personal Year: " + personalYear,
+      "Next Personal Year (" + (effectiveYear + 1) + "): " + nextPersonalYear,
+      "Personal Month: " + personalMonth,
+      "Personal Day: " + personalDay
+    ];
+    if (nameInfo) {
+      var nameLine = "Name: " + nameInfo.text + " \u2014 " +
+        compoundText(nameInfo.total, nameInfo.single);
+      if (isWarningCompound(nameInfo.total)) nameLine += " \u26a0\ufe0f Warning";
+      summaryLines.push(nameLine);
+      if (nameSupplyText) summaryLines.push(nameSupplyText);
+    }
+    summaryLines.push("Missing: " + (missing.length
+      ? missing.map(function (n) { return (missingIsAnti(n) ? "\u26a0\ufe0f" : "") + n; }).join(" ")
+      : "none"));
+    summaryLines.push("Complete planes: " + (complete.length
+      ? complete.map(function (plane) {
+          return plane.name + " (" + plane.cells.join("-") + ")";
+        }).join(", ")
+      : "none"));
+    summaryLines.push(warnings.length
+      ? "\u26a0\ufe0f Anti: " + warnings.join(" \u2022 ")
+      : "\u2705 No anti");
+    summaryLines.push("Personality Overview:");
+    traitLines.forEach(function (pair) {
+      summaryLines.push(pair[0] + ": " + pair[1]);
+    });
+    summaryLines.push("Baber Shaykh Numerologist");
+    lastSummary = summaryLines.join("\n");
+    copyBtn.disabled = false;
+    copyBtn.textContent = "Copy Result";
+
+
+    traitsEl.className = "traits show";
+    traitsEl.innerHTML = "<h2>Personality Overview</h2>" + traitLines.map(function (pair) {
+      return "<p><span class=\"t-label\">" + pair[0] + ":</span> " + pair[1] + "</p>";
+    }).join("");
+
+    if (warnings.length) {
+      warningsEl.className = "warnings show bad";
+      warningsEl.innerHTML = "<p>⚠️ Anti: " + warnings.join(" • ") + "</p>";
+    } else {
+      warningsEl.className = "warnings show good";
+      warningsEl.innerHTML = "<p>✅ No anti</p>";
+    }
+  }
+
+  function setGender(g) {
+    gender = g;
+    maleBtn.setAttribute("aria-pressed", g === "male" ? "true" : "false");
+    femaleBtn.setAttribute("aria-pressed", g === "female" ? "true" : "false");
+    calculate();
+  }
+
+  allSelects.forEach(function (el) {
+    el.addEventListener("change", calculate);
+  });
+  nameInput.addEventListener("input", calculate);
+  copyBtn.addEventListener("click", function () {
+    if (!lastSummary) return;
+    function feedback(text) {
+      copyBtn.textContent = text;
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.textContent = "Copy Result"; }, 1800);
+    }
+    function fallbackCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = lastSummary;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      feedback(ok ? "Copied \u2705" : "Copy failed \u2014 try again");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(function () {
+        feedback("Copied \u2705");
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+  maleBtn.addEventListener("click", function () { setGender("male"); });
+  femaleBtn.addEventListener("click", function () { setGender("female"); });
+  document.getElementById("clear").addEventListener("click", function () {
+    nameInput.value = "";
+    dobDay.value = "";
+    dobMonth.value = "";
+    dobYear.value = "";
+    setTodayToDevice();
+    setGender("male");
+    dobDay.focus();
+  });
+
+  fillDropdowns(dobDay, dobMonth, dobYear, true);
+  fillDropdowns(todayDay, todayMonth, todayYear, false);
+  buildGrid();
+  setTodayToDevice();
+  calculate();
+})();
+</script>
+</body>
+</html>
