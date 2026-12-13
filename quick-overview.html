@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="data:," />
 <title>Quick Overview Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -547,7 +548,8 @@
   <p class="hint" id="hint">Select the date of birth above</p>
 
   <div class="actions">
-    <button type="button" class="copy" id="copy" disabled>Copy Result</button>
+    <button type="button" class="copy" id="copy-client" disabled>Copy for Client</button>
+    <button type="button" class="copy" id="copy" disabled>Copy Full (For Me)</button>
     <button type="button" class="clear" id="clear">Clear</button>
   </div>
 
@@ -696,9 +698,11 @@
   var nameResultEl = document.getElementById("name-result");
   var missingEl = document.getElementById("missing-line");
   var copyBtn = document.getElementById("copy");
+  var copyClientBtn = document.getElementById("copy-client");
   var traitsEl = document.getElementById("traits");
   var cellEls = {};
   var lastSummary = "";
+  var lastClientSummary = "";
   var copyTimer = null;
 
   function root(n) {
@@ -893,8 +897,11 @@
     missingEl.innerHTML = "";
     renderName(computeName(), null, false, false);
     lastSummary = "";
+    lastClientSummary = "";
     copyBtn.disabled = true;
-    copyBtn.textContent = "Copy Result";
+    copyBtn.textContent = "Copy Full (For Me)";
+    copyClientBtn.disabled = true;
+    copyClientBtn.textContent = "Copy for Client";
     renderGrid(null);
     hintEl.style.display = "";
   }
@@ -1132,8 +1139,25 @@
     });
     summaryLines.push("Baber Shaykh Numerologist");
     lastSummary = summaryLines.join("\n");
+    // Client-safe copy: numbers + Urdu traits only. No anti, missing,
+    // warning-compound or name-supply lines (Baber, 13 Dec 2026).
+    var clientLines = [
+      "Quick Overview",
+      "Driver: " + driver,
+      "Conductor: " + conductor,
+      "Lucky: " + lucky,
+      "Personal Year: " + personalYear,
+      "Personality Overview:"
+    ];
+    traitLines.forEach(function (pair) {
+      clientLines.push(pair[0] + ": " + pair[1]);
+    });
+    clientLines.push("Baber Shaykh Numerologist");
+    lastClientSummary = clientLines.join("\n");
     copyBtn.disabled = false;
-    copyBtn.textContent = "Copy Result";
+    copyBtn.textContent = "Copy Full (For Me)";
+    copyClientBtn.disabled = false;
+    copyClientBtn.textContent = "Copy for Client";
 
 
     traitsEl.className = "traits show";
@@ -1161,34 +1185,39 @@
     el.addEventListener("change", calculate);
   });
   nameInput.addEventListener("input", calculate);
-  copyBtn.addEventListener("click", function () {
-    if (!lastSummary) return;
-    function feedback(text) {
-      copyBtn.textContent = text;
-      if (copyTimer) clearTimeout(copyTimer);
-      copyTimer = setTimeout(function () { copyBtn.textContent = "Copy Result"; }, 1800);
-    }
-    function fallbackCopy() {
-      var ta = document.createElement("textarea");
-      ta.value = lastSummary;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      feedback(ok ? "Copied \u2705" : "Copy failed \u2014 try again");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastSummary).then(function () {
-        feedback("Copied \u2705");
-      }, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-  });
+  function makeCopyHandler(btn, getText, label) {
+    btn.addEventListener("click", function () {
+      var text = getText();
+      if (!text) return;
+      function feedback(msg) {
+        btn.textContent = msg;
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { btn.textContent = label; }, 1800);
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        feedback(ok ? "Copied \u2705" : "Copy failed \u2014 try again");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          feedback("Copied \u2705");
+        }, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  }
+  makeCopyHandler(copyClientBtn, function () { return lastClientSummary; }, "Copy for Client");
+  makeCopyHandler(copyBtn, function () { return lastSummary; }, "Copy Full (For Me)");
   maleBtn.addEventListener("click", function () { setGender("male"); });
   femaleBtn.addEventListener("click", function () { setGender("female"); });
   document.getElementById("clear").addEventListener("click", function () {
