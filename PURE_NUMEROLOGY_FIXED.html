@@ -47,9 +47,13 @@
         }
         .roman-text {
             font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
+            line-height: inherit;
             direction: ltr;
-            display: inline-block;
+            unicode-bidi: isolate;
+            display: inline;
+            margin: 0 0.15em;
+            letter-spacing: normal;
+            word-spacing: normal;
         }
         /* PDF/print pagination: card ya row ko aadha na kaato — poora block agle page par */
         #resultsList > li, #summaryList > li { break-inside: avoid; page-break-inside: avoid; }
@@ -391,12 +395,20 @@
             padding: 0.5rem 0;
         }
         #summaryList li span.roman-value {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.1rem;
+            font-family: 'Jameel Noori Nastaliq', 'Noto Nastaliq Urdu', serif;
+            font-size: 1.15rem;
             color: #38bdf8;
-            direction: ltr;
+            direction: rtl;
+            unicode-bidi: isolate;
             display: inline-block;
+            width: 52%;
+            vertical-align: top;
+            text-align: left;
+            line-height: 2.0;
+            padding-left: 1rem;
         }
+        #summaryList li > span:first-child { display: inline-block; width: 44%; vertical-align: top; }
+        #summaryList li span.roman-value[dir="ltr"] { direction: ltr; font-family: 'Poppins', sans-serif; }
 
         .main-heading {
             font-size: 3rem;
@@ -1160,9 +1172,45 @@
                     if (part.startsWith('<') || part === '') return part;
                     return part.split(/(&[A-Za-z]+;|&#\d+;)/g).map(seg => {
                         if (/^&/.test(seg)) return seg;
-                        return seg.replace(/[A-Za-z]+(?:['’\-.][A-Za-z]+)*(?: +[A-Za-z]+(?:['’\-.][A-Za-z]+)*)*/g, m => `<span class="roman-text">${m}</span>`);
+                        return seg.replace(/\(?[A-Za-z]+(?:['’\-.][A-Za-z]+)*(?: +[A-Za-z]+(?:['’\-.][A-Za-z]+)*)*\)?/g,m=> `<span class="roman-text">${m}</span>`);
                     }).join('');
                 }).join('');
+            }
+
+            // Safety sweep before PDF capture: wrap every remaining Latin run in
+            // the report (static titles, headers, traits) in .roman-text so no
+            // Latin glyph ever renders in Nastaliq during html2canvas capture.
+            function romanizeDom(root) {
+                const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+                    acceptNode(node) {
+                        if (!/[A-Za-z]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+                        let el = node.parentElement;
+                        while (el && el !== root) {
+                            if (el.classList && el.classList.contains('roman-text')) return NodeFilter.FILTER_REJECT;
+                            if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+                            el = el.parentElement;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                });
+                const nodes = [];
+                while (walker.nextNode()) nodes.push(walker.currentNode);
+                const latinRe = /\(?[A-Za-z]+(?:['’\-.][A-Za-z]+)*(?: +[A-Za-z]+(?:['’\-.][A-Za-z]+)*)*\)?/g;
+                nodes.forEach(node => {
+                    const frag = document.createDocumentFragment();
+                    let last = 0, m;
+                    latinRe.lastIndex = 0;
+                    while ((m = latinRe.exec(node.nodeValue)) !== null) {
+                        if (m.index > last) frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+                        const span = document.createElement('span');
+                        span.className = 'roman-text';
+                        span.textContent = m[0];
+                        frag.appendChild(span);
+                        last = m.index + m[0].length;
+                    }
+                    if (last < node.nodeValue.length) frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+                    node.parentNode.replaceChild(frag, node);
+                });
             }
 
             function calculateCurrentAge(dobString) {
@@ -1355,10 +1403,10 @@
                 positiveTraits = positiveTraits.replace(/سنگل \d+:/g, '').trim(); 
                 positiveTraits = positiveTraits.replace(/(ڈبل|ٹرپل|کواڈرپل) \d+ \(\d+\):/g, '').trim();
 
-                let html = `<p dir="rtl" style="line-height: 1.8; margin-top: 5px;">${positiveTraits}</p>`;
+                let html = `<p dir="rtl" style="line-height: 2.2; margin-top: 5px;">${positiveTraits}</p>`;
 
                 if (negativeTraits) {
-                    html += `<p dir="rtl" style="margin-top: 5px;"><strong style="color: #ef4444; font-size: 1.2rem;">منفی خصوصیات:</strong> ${negativeTraits}</p>`;
+                    html += `<p dir="rtl" style="line-height: 2.2; margin-top: 5px;"><strong style="color: #ef4444; font-size: 1.2rem;">منفی خصوصیات:</strong> ${negativeTraits}</p>`;
                 }
                 
                 return html;
@@ -1418,7 +1466,8 @@
                 const addSummaryItem = (labelUrdu, value) => {
                     const li = document.createElement('li');
                     li.classList.add('flex', 'justify-between', 'items-center', 'w-full');
-                    li.innerHTML = `<span class="font-semibold text-fbbf24" style="color: #fbbf24;">${romanizeHtml(labelUrdu)}:</span> <span class="roman-value" dir="ltr">${value}</span>`;
+                    const valueDir = /[\u0600-\u06FF]/.test(String(value)) ? 'rtl' : 'ltr';
+                    li.innerHTML = `<span class="font-semibold text-fbbf24" style="color: #fbbf24;">${romanizeHtml(labelUrdu)}:</span> <span class="roman-value" dir="${valueDir}">${romanizeHtml(value)}</span>`;
                     summaryList.appendChild(li);
                 };
 
@@ -1482,7 +1531,7 @@
                         content = `
                             <div class="w-full text-right" dir="rtl">
                                 <strong>${titleUrdu}:</strong>
-                                <span class="${valueClass} roman-text" dir="ltr">${value}</span>
+                                <span class="${valueClass}" dir="rtl">${value}</span>
                             </div>
                         `;
                     }
@@ -1952,6 +2001,23 @@
                         break-inside: avoid !important;
                         page-break-inside: avoid !important;
                     }
+                    /* Latin hamesha Poppins mein, Urdu Nastaliq mein — overlap na ho */
+                    .pdf-mode .roman-text {
+                        font-family: 'Poppins', sans-serif !important;
+                        direction: ltr !important;
+                        unicode-bidi: isolate !important;
+                        display: inline !important;
+                        line-height: inherit !important;
+                        margin: 0 0.15em !important;
+                    }
+                    .pdf-mode, .pdf-mode p, .pdf-mode li, .pdf-mode .card-title,
+                    .pdf-mode .traits-list, .pdf-mode .combination-traits-content {
+                        line-height: 2.05 !important;
+                    }
+                    .pdf-mode #summaryList li span.roman-value {
+                        font-family: 'Jameel Noori Nastaliq', 'Noto Nastaliq Urdu', serif !important;
+                    }
+                    .pdf-mode #summaryList li { padding: 2px 0 !important; font-size: 1.15rem !important; }
                 `;
                 document.head.appendChild(style);
                 element.classList.add('pdf-mode');
@@ -1966,7 +2032,16 @@
                 };
 
                 try {
-                    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                    romanizeDom(element);
+                    if (document.fonts) {
+                        await Promise.allSettled([
+                            document.fonts.load("400 16px 'Poppins'"),
+                            document.fonts.load("600 16px 'Poppins'"),
+                            document.fonts.load("400 16px 'Jameel Noori Nastaliq'"),
+                            document.fonts.load("400 16px 'Noto Nastaliq Urdu'")
+                        ]);
+                        await document.fonts.ready;
+                    }
                     await html2pdf().set(opt).from(element).save();
                 } catch (err) {
                     console.error("PDF Generation Error:", err);
